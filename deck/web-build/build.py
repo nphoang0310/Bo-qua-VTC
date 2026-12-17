@@ -2,7 +2,7 @@ import json,re,sys,pathlib
 W=pathlib.Path(__file__).parent; S=W.parent/'slides'/'project'
 deck=json.loads((S/'deck.json').read_text())
 css=(S/'deck.css').read_text()
-BLOB={'0d37db7300e9eb431257dbb96bdc75bc':'9cb58d08c10a81d0544be5e99ce78c7e','5ad33a1d7ac29a4d744fbf084af69862':'528462f6ea1949aa7309c7820e78d80b'}
+BLOB={'/_blob/0d37db7300e9eb431257dbb96bdc75bc':'img/vd-1.png','/_blob/5ad33a1d7ac29a4d744fbf084af69862':'img/vd-2.jpg'}
 order=list(deck['order'])
 starts={v['start']:k for k,v in deck['sections'].items()}
 frames=[]
