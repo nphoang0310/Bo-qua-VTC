@@ -4,23 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bộ quà VTC – Thảo luận định hướng</title>
-<meta name="claude:search" content="Bộ slide tương tác để thảo luận và khảo sát ý kiến ban lãnh đạo về bộ quà tặng doanh nghiệp VTC. Gồm lý thuyết hộp quà, thị trường, xu hướng, học hỏi Nhật Trung Hàn và phần khảo sát nội bộ nơi người xem bấm chọn và ghi ý kiến. Giao diện sang trọng tông sơn mài, vàng lá và khảm trai.">
+<meta name="claude:search" content="Bộ slide tương tác để thảo luận và khảo sát ý kiến ban lãnh đạo về bộ quà tặng doanh nghiệp VTC. Gồm lý thuyết hộp quà, thị trường, xu hướng, học hỏi Nhật Trung Hàn dưới dạng sơ đồ và infographic, cùng phần khảo sát nội bộ nơi người xem bấm chọn và ghi ý kiến. Giao diện sang trọng tông sơn mài, vàng lá và khảm trai.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap">
 <style>
 :root{
   color-scheme:dark;
-  --lac:#22100E;      /* sơn mài cánh gián */
-  --lac2:#341815;
-  --son:#A8322A;      /* đỏ son */
-  --gold:#C9A45C;     /* vàng lá */
-  --gold2:#E3C98E;
-  --pearl:#ECE8E2;    /* khảm trai */
-  --pearl2:#DED7CC;
-  --ink:#2A1512;
-  --muted:#6E5A55;
-  --mutedD:#CDBBAF;
+  --lac:#22100E;--lac2:#341815;--lac3:#4A1D18;
+  --son:#A8322A;--gold:#C9A45C;--gold2:#E3C98E;
+  --pearl:#ECE8E2;--pearl2:#DED7CC;
+  --ink:#2A1512;--muted:#6E5A55;--mutedD:#CDBBAF;
   --serif:'Cormorant Garamond',Georgia,serif;
   --sans:'Be Vietnam Pro',Arial,sans-serif;
 }
@@ -29,12 +23,13 @@ html,body{margin:0;height:100%}
 body{background:var(--lac);color:var(--pearl);font:16px/1.6 var(--sans);overflow:hidden}
 button,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+svg.ic{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* chrome */
 .bar{position:fixed;inset:0 0 auto 0;height:64px;display:flex;align-items:center;gap:24px;padding:0 clamp(16px,4vw,56px);z-index:5;pointer-events:none}
 .bar>*{pointer-events:auto}
-.mark{font:600 22px/1 var(--serif);letter-spacing:.02em;color:var(--gold2);white-space:nowrap}
-.mark span{color:inherit;opacity:.7;font-weight:500}
+.mark{font:600 15px/1 var(--sans);color:var(--gold2);white-space:nowrap}
+.mark span{opacity:.7;font-weight:400}
 .parts{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 .parts button{background:none;border:0;padding:10px 12px;font-size:14px;color:var(--mutedD);cursor:pointer;border-bottom:1px solid transparent;white-space:nowrap;min-height:44px}
 .parts button.on{color:var(--gold2);border-bottom-color:var(--gold)}
@@ -43,113 +38,187 @@ body.lightslide .parts button.on{color:var(--son);border-bottom-color:var(--son)
 body.lightslide .mark{color:var(--son)}
 .foot{position:fixed;inset:auto 0 0 0;height:64px;display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:0 clamp(16px,4vw,56px);z-index:5;pointer-events:none}
 .foot>*{pointer-events:auto}
-.count{font:500 20px var(--serif);color:var(--mutedD);margin-right:4px;font-variant-numeric:tabular-nums;background:rgba(34,16,14,.6);padding:8px 14px;border-radius:40px}
+.count{font-size:14px;color:var(--mutedD);margin-right:4px;font-variant-numeric:tabular-nums;background:rgba(34,16,14,.6);padding:8px 14px;border-radius:40px}
 body.lightslide .count{color:var(--muted);background:rgba(236,232,226,.85)}
 .nav{width:48px;height:48px;border-radius:50%;border:1px solid rgba(201,164,92,.5);background:rgba(34,16,14,.6);color:var(--gold2);cursor:pointer;font-size:20px;display:grid;place-items:center}
-body.lightslide .nav{background:rgba(236,232,226,.8);color:var(--son);border-color:rgba(168,50,42,.4)}
+body.lightslide .nav{background:rgba(236,232,226,.85);color:var(--son);border-color:rgba(168,50,42,.4)}
 .nav:disabled{opacity:.3;cursor:default}
 
 /* deck */
 .deck{display:flex;height:100svh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
 .deck::-webkit-scrollbar{display:none}
-.s{flex:0 0 100%;width:100%;height:100svh;scroll-snap-align:start;overflow-y:auto;position:relative;padding:96px clamp(20px,6vw,96px) 96px;display:flex;flex-direction:column}
+.s{flex:0 0 100%;width:100%;height:100svh;scroll-snap-align:start;overflow-y:auto;position:relative;padding:96px clamp(20px,6vw,96px);display:flex;flex-direction:column}
 .s>.in{width:100%;max-width:1280px;margin:auto}
 .dark{background:var(--lac);color:var(--pearl)}
 .deep{background:radial-gradient(ellipse at 70% 30%,#4A1D18 0%,#22100E 70%);color:var(--pearl)}
 .light{background:var(--pearl);color:var(--ink)}
 .son{background:var(--son);color:#F6EEE6}
 
-.part{font:italic 500 22px/1.2 var(--serif);color:var(--gold);margin:0 0 18px}
+.part{font:500 14px/1.3 var(--sans);color:var(--gold);margin:0 0 14px}
 .light .part{color:var(--son)}
 .son .part{color:var(--gold2)}
-h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;line-height:1.05;text-wrap:balance}
+h1,h2{font-family:var(--serif);font-weight:600;margin:0;line-height:1.05;text-wrap:balance}
 h1{font-size:clamp(48px,8vw,112px);letter-spacing:-.01em}
-h2{font-size:clamp(36px,4.6vw,64px);margin-bottom:20px;max-width:22ch}
-h3{font-size:clamp(24px,2.1vw,30px);margin-bottom:8px;line-height:1.15}
-.lead{font-size:clamp(17px,1.4vw,21px);line-height:1.6;max-width:62ch;color:var(--mutedD);font-weight:300;margin:0 0 36px}
+h2{font-size:clamp(36px,4.4vw,60px);margin-bottom:16px;max-width:24ch}
+h3{font:600 19px/1.3 var(--sans);margin:0 0 4px}
+.lead{font-size:clamp(16px,1.3vw,19px);line-height:1.6;max-width:60ch;color:var(--mutedD);font-weight:300;margin:0 0 36px}
 .light .lead{color:var(--muted)}
 .son .lead{color:#F3DCD2}
-p{margin:0 0 12px;max-width:68ch}
+p{margin:0 0 10px;max-width:68ch}
 .small{font-size:14px;color:var(--mutedD)}
 .light .small{color:var(--muted)}
-.src{font-size:13px;color:var(--mutedD);margin-top:28px;opacity:.85}
+.src{font-size:13px;color:var(--mutedD);margin-top:24px;opacity:.85}
 .light .src{color:var(--muted)}
 .src a{color:inherit}
+.dim{color:var(--mutedD)}.light .dim{color:var(--muted)}
 
-.grid{display:grid;gap:clamp(16px,2vw,28px)}
-.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
-.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
-.g6{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
-.item{border-top:1px solid rgba(201,164,92,.45);padding-top:16px}
-.light .item{border-top-color:rgba(168,50,42,.35)}
-.item p{color:var(--mutedD);font-size:15.5px}
-.light .item p{color:var(--muted)}
-.item .k{font:600 15px var(--sans);color:var(--gold);margin-bottom:6px}
-.light .item .k{color:var(--son)}
+/* icon tiles */
+.tiles{display:grid;gap:clamp(14px,2vw,24px);grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--tw,220px)),1fr))}
+.tile{display:flex;flex-direction:column;gap:10px}
+.tile .ib{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(201,164,92,.55);color:var(--gold2)}
+.light .tile .ib{border-color:rgba(168,50,42,.4);color:var(--son)}
+.tile p{font-size:15px;color:var(--mutedD);margin:0}
+.light .tile p{color:var(--muted)}
+.big .ib{width:88px;height:88px}.big .ib svg{width:40px;height:40px}
+.big h3{font-size:22px}
 
 /* cover */
 .cover{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
 @media(max-width:820px){.cover{grid-template-columns:1fr}.boxart{max-width:340px;margin:0 auto}}
-.cover h1 span{display:block;font-style:italic;font-weight:500;color:var(--gold2)}
+.cover h1 span{display:block;font-weight:500;color:var(--gold2);font-size:.62em;margin-top:.15em}
 .boxart svg{width:100%;height:auto;display:block}
 .lid{animation:lift 1.6s cubic-bezier(.2,.7,.2,1) .4s both}
 @keyframes lift{from{transform:translateY(46px)}to{transform:translateY(0)}}
 .glow{animation:glow 1.6s ease .6s both}
 @keyframes glow{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.lid,.glow{animation:none}.deck{scroll-behavior:auto}}
+.btn{border:1px solid var(--gold);background:var(--gold);color:var(--lac);font-weight:600;border-radius:40px;padding:12px 22px;min-height:48px;cursor:pointer}
 
 /* agenda */
-.agenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0}
-.agenda button{all:unset;cursor:pointer;padding:24px 24px 28px 0;border-top:1px solid rgba(201,164,92,.5);margin-right:24px}
+.agenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.agenda button{all:unset;cursor:pointer;padding:28px 24px 28px 0;border-top:1px solid rgba(201,164,92,.5);margin-right:24px}
 .agenda button:focus-visible{outline:2px solid var(--gold2)}
-.agenda .n{font:500 64px/1 var(--serif);color:var(--gold);display:block;margin-bottom:14px}
-.agenda b{font:600 26px/1.2 var(--serif);display:block;margin-bottom:6px;color:var(--pearl)}
+.agenda .n{font:500 clamp(64px,7vw,96px)/1 var(--serif);color:var(--gold);display:block;margin-bottom:18px}
+.agenda b{font:600 22px/1.3 var(--sans);display:block;margin-bottom:6px;color:var(--pearl)}
 .agenda span{color:var(--mutedD);font-size:15px}
 
-/* layers diagram */
-.layers{display:grid;gap:10px}
-.layer{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;align-items:center;padding:20px 24px;border-radius:4px}
-.layer .ic{font:600 44px/1 var(--serif);text-align:center}
-.l1{background:#3A1A16;border:1px solid rgba(201,164,92,.35)}.l1 .ic{color:var(--gold)}
-.l2{background:var(--lac2);margin-inline:clamp(0px,3vw,48px)}.l2 .ic{color:var(--gold2)}
-.l3{background:var(--son);margin-inline:clamp(0px,6vw,96px)}.l3 .ic{color:#F6EEE6}
-.layer h3{color:var(--pearl);margin:0 0 4px}
-.layer p{color:var(--mutedD);margin:0;font-size:15.5px}
-.l3 p{color:#F3DCD2}
+/* layers: nested boxes */
+.lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+@media(max-width:820px){.lay{grid-template-columns:1fr}}
+.nest{aspect-ratio:1;max-width:480px;width:100%;background:var(--lac3);border:1px solid rgba(201,164,92,.5);padding:11%;position:relative}
+.nest>div{height:100%;background:var(--lac2);border:1px solid rgba(201,164,92,.45);padding:16%;position:relative}
+.nest>div>div{height:100%;background:var(--son);display:grid;place-items:center;text-align:center;color:#F6EEE6;font-weight:600;font-size:15px;padding:8px}
+.nest .tag{position:absolute;top:3%;left:4%;font-size:13px;font-weight:600;color:var(--gold2)}
+.legend{display:grid;gap:22px}
+.legend>div{display:grid;grid-template-columns:20px minmax(0,1fr);gap:16px}
+.legend i{width:20px;height:20px;margin-top:3px;border:1px solid rgba(201,164,92,.6)}
+.legend p{color:var(--mutedD);font-size:15px;margin:0}
 
-/* tiers table */
-table{width:100%;border-collapse:collapse;font-size:15.5px}
-th,td{text-align:left;padding:14px 12px;border-bottom:1px solid rgba(168,50,42,.22);vertical-align:top}
-th{font-weight:600;color:var(--son);font-size:14px}
-td:first-child{font:600 21px var(--serif);color:var(--ink);white-space:nowrap}
-.scroll{overflow-x:auto}
+/* pyramid */
+.pyr{display:grid;gap:10px}
+.pyr .r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,3vw,40px);align-items:center}
+.pyr .b{margin:0 auto;height:66px;display:grid;place-items:center;color:#F6EEE6;font-weight:600;font-size:17px;clip-path:polygon(6% 0,94% 0,100% 100%,0 100%)}
+.pyr .t b{display:block;font-size:16px}
+.pyr .t span{font-size:14.5px;color:var(--muted)}
+.axisnote{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px;font-size:14px;color:var(--muted)}
+.axisnote span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--son);margin-right:8px}
+@media(max-width:640px){.pyr .r{grid-template-columns:1fr}}
+
+/* wheel */
+.wheelwrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:center}
+@media(max-width:900px){.wheelwrap{grid-template-columns:1fr}}
+.wheel{position:relative;aspect-ratio:1;max-width:580px;width:100%;margin:auto}
+.wheel svg.lines{position:absolute;inset:0;width:100%;height:100%}
+.wheel .hub{position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--son);display:grid;place-items:center;text-align:center;font:600 clamp(20px,2.4vw,30px)/1.1 var(--serif);color:#F6EEE6;padding:10px}
+.wheel .nd{position:absolute;width:27%;transform:translate(-50%,-50%);text-align:center;background:var(--lac);padding:10px 4px}
+.wheel .nd .ib{margin:0 auto 6px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold2);background:var(--lac)}
+.wheel .nd b{display:block;font-size:16px}
+.wheel .nd span{font-size:13.5px;color:var(--mutedD)}
+@media(max-width:560px){.wheel{aspect-ratio:auto;display:grid;gap:12px}.wheel svg.lines,.wheel .hub{display:none}.wheel .nd{position:static;transform:none;width:auto;display:grid;grid-template-columns:52px 1fr;gap:12px;text-align:left}.wheel .nd .ib{margin:0;grid-row:span 2}.wheel .nd span{grid-column:2}}
+
+/* positioning map */
+.mapwrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr);gap:clamp(24px,4vw,56px);align-items:end}
+@media(max-width:900px){.mapwrap{grid-template-columns:1fr}}
+.map{position:relative;aspect-ratio:16/10;border-left:1px solid var(--muted);border-bottom:1px solid var(--muted);margin:0 0 34px 34px;background:linear-gradient(90deg,transparent 49.9%,rgba(110,90,85,.25) 50%,transparent 50.1%),linear-gradient(0deg,transparent 49.9%,rgba(110,90,85,.25) 50%,transparent 50.1%)}
+.map .pt{position:absolute;transform:translate(-50%,50%);background:var(--ink);color:var(--pearl);padding:8px 14px;border-radius:40px;font-size:14.5px;font-weight:500;white-space:nowrap;display:flex;gap:8px;align-items:center}
+.map .pt.hi{background:var(--son)}
+.map .pt svg{width:20px;height:20px}
+.map .ax{position:absolute;font-size:13px;color:var(--muted);white-space:nowrap}
+.map .ax.x0{left:0;bottom:-30px}.map .ax.x1{right:0;bottom:-30px}
+.map .ax.y0{left:-30px;bottom:0;transform:rotate(-90deg);transform-origin:left bottom}
+.map .ax.y1{left:-30px;top:0;transform:rotate(-90deg) translateX(-100%);transform-origin:left top}
+@media(max-width:640px){.map{aspect-ratio:4/5}.map .pt{font-size:13px;padding:6px 10px}.map .pt svg{display:none}.map .pt.r{transform:translate(-88%,50%)}}
+.side{border-left:2px solid var(--son);padding-left:18px}
+.side b{display:block;font:600 clamp(26px,2.6vw,34px)/1.15 var(--serif);color:var(--ink);margin-bottom:8px}
+.side p{font-size:15px;color:var(--muted)}
 
 /* box types */
-.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:22px}
-.bx svg{width:100%;height:120px;display:block;margin-bottom:12px}
-.bx h3{font-size:24px}
-.bx p{font-size:14.5px;color:var(--muted)}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:24px}
+.bx svg{width:100%;height:110px;display:block;margin-bottom:12px}
+.bx p{font-size:14.5px;color:var(--muted);margin:0 0 10px}
+.meter{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--muted)}
+.meter i{width:22px;height:6px;border-radius:3px;background:rgba(168,50,42,.18)}
+.meter i.on{background:var(--son)}
+.meter em{font-style:normal;margin-left:6px}
+
+/* styles moods */
+.moods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:18px}
+.mood{background:var(--lac2);border-radius:4px;overflow:hidden}
+.mood .pal{display:flex;height:96px}.mood .pal i{flex:1}
+.mood div.c{padding:16px 18px 20px}
+.mood p{font-size:14.5px;color:var(--mutedD);margin:0}
+
+/* asia matrix */
+.mx{width:100%;border-collapse:collapse;font-size:15px}
+.mx th,.mx td{text-align:left;padding:16px 14px;border-bottom:1px solid rgba(201,164,92,.25);vertical-align:top}
+.mx thead th{font:600 clamp(26px,2.6vw,36px)/1 var(--serif);color:var(--gold2);padding-bottom:18px}
+.mx tbody th{font-size:13.5px;font-weight:500;color:var(--gold);width:15%;white-space:nowrap}
+.mx td{color:var(--mutedD)}
+.mx tr.take td{color:var(--pearl);font-weight:500}
+.scroll{overflow-x:auto}
 
 /* palette */
-.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:14px}
 .sw{border-radius:4px;overflow:hidden;background:var(--lac2)}
-.sw i{display:block;height:130px}
-.sw div{padding:14px 16px}
-.sw b{display:block;font:600 21px var(--serif);color:var(--pearl)}
-.sw span{font-size:13.5px;color:var(--mutedD)}
+.sw i{display:block;height:150px}
+.sw div{padding:12px 14px}
+.sw b{display:block;font-size:16px;color:var(--pearl)}
+.sw span{font-size:13px;color:var(--mutedD)}
+.fact{display:flex;gap:20px;align-items:center;margin-bottom:28px;flex-wrap:wrap}
+.fact .num{font:600 clamp(56px,6vw,84px)/1 var(--serif);color:var(--gold2)}
+.fact p{margin:0;max-width:40ch;color:var(--mutedD);font-size:16px}
 
-/* asia */
-.asia{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(16px,2vw,28px)}
-.ac{background:var(--lac2);padding:28px;border-radius:4px}
-.ac .flag{font:500 64px/1 var(--serif);color:var(--gold);margin-bottom:10px}
-.ac h3{color:var(--pearl)}
-.ac ul{margin:12px 0 0;padding-left:18px;color:var(--mutedD);font-size:15px}
-.ac li{margin-bottom:8px}
-.ac .take{margin-top:16px;padding-top:14px;border-top:1px solid rgba(201,164,92,.35);color:var(--gold2);font-size:15px}
+/* shift banner */
+.shift{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);align-items:center;gap:16px;margin-bottom:36px}
+.shift div{padding:18px 22px;border-radius:4px;font-size:16px}
+.shift .from{background:var(--lac2);color:var(--mutedD);text-decoration:line-through;text-decoration-color:rgba(205,187,175,.5)}
+.shift .to{background:var(--son);color:#F6EEE6;font-weight:500}
+.shift svg{width:64px;height:24px;stroke:var(--gold);fill:none;stroke-width:1.5}
+@media(max-width:640px){.shift{grid-template-columns:1fr}.shift svg{transform:rotate(90deg);margin:auto}}
 
-/* statement */
-.quote{font:italic 500 clamp(32px,4.4vw,60px)/1.15 var(--serif);max-width:24ch;margin:0 0 28px}
+/* venn */
+.venn{position:relative;width:100%;max-width:860px;aspect-ratio:860/470;margin:0 auto}
+.venn .c{position:absolute;top:0;height:100%;aspect-ratio:1;border-radius:50%}
+.venn .c1{left:0;background:rgba(126,156,142,.28);border:1px solid #7E9C8E}
+.venn .c2{right:0;background:rgba(168,50,42,.16);border:1px solid var(--son)}
+.venn .z{position:absolute;top:50%;transform:translateY(-50%);font-size:14.5px}
+.venn .z h3{font-size:20px;margin-bottom:10px}
+.venn .z ul{margin:0;padding:0;list-style:none}
+.venn .z li{margin-bottom:8px;color:var(--muted)}
+.venn .z1{left:7%;width:26%}.venn .z2{right:7%;width:26%;text-align:right}
+.venn .z3{left:50%;transform:translate(-50%,-50%);width:19%;text-align:center}
+.venn .z3 li{color:var(--ink);font-weight:600}
+@media(max-width:760px){.venn{aspect-ratio:auto;display:grid;gap:14px}.venn .c{display:none}.venn .z{position:static;transform:none;width:auto;text-align:left;padding:16px;border-radius:4px}.venn .z1{background:rgba(126,156,142,.22)}.venn .z2{background:rgba(168,50,42,.12)}.venn .z3{background:var(--pearl2)}}
+
+/* stairs */
+.stairs{display:flex;align-items:flex-end;gap:clamp(8px,1.6vw,20px);height:340px;border-bottom:1px solid rgba(246,238,230,.5);padding-bottom:0}
+.stairs>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.stairs .st{flex:1;background:rgba(246,238,230,.12);border-top:2px solid var(--gold2);padding:14px 14px 16px;display:flex;flex-direction:column;gap:8px}
+.stairs .st svg{color:var(--gold2)}
+.stairs .st b{font-size:16px;line-height:1.3}
+.stairs .st span{font-size:13.5px;color:#F3DCD2}
+.stairs-ax{display:flex;justify-content:space-between;font-size:13.5px;color:#F3DCD2;margin-top:10px}
+@media(max-width:640px){.stairs{height:auto;flex-direction:column;align-items:stretch;border-bottom:0}.stairs>div{height:auto!important}}
 
 /* survey */
 .who{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
@@ -157,52 +226,58 @@ td:first-child{font:600 21px var(--serif);color:var(--ink);white-space:nowrap}
 .light .status{background:rgba(168,50,42,.1);color:var(--son)}
 .sv{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:clamp(24px,4vw,64px);align-items:start}
 @media(max-width:900px){.sv{grid-template-columns:1fr}}
-.std{background:var(--lac);color:var(--pearl);padding:28px;border-radius:4px}
-.std .k{color:var(--gold);font-weight:600;font-size:14px;margin-bottom:8px}
-.std p{color:var(--mutedD);font-size:15.5px}
-.std ul{margin:8px 0 0;padding-left:18px;color:var(--mutedD);font-size:15px}
+.std{background:var(--lac);color:var(--pearl);padding:26px;border-radius:4px}
+.std .k{color:var(--gold);font-weight:600;font-size:14px;margin-bottom:14px}
+.std ul{margin:16px 0 0;padding-left:18px;color:var(--mutedD);font-size:14.5px}
 .std li{margin-bottom:6px}
-.q{margin-bottom:26px}
-.q .qt{font:600 23px/1.25 var(--serif);margin-bottom:4px;color:var(--ink)}
+.viz{font-size:13px;color:var(--mutedD)}
+.viz .cap{margin-top:8px;font-size:12.5px;opacity:.85}
+.scale{display:flex;gap:3px}
+.scale div{flex:1;padding:12px 8px;text-align:center;color:#F6EEE6;font-size:13px;font-weight:500}
+.scale-l{display:flex;justify-content:space-between;margin-top:6px}
+.tl{display:flex;justify-content:space-between;position:relative;margin-top:6px}
+.tl::before{content:"";position:absolute;left:8px;right:8px;top:8px;height:1px;background:var(--gold)}
+.tl div{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;width:25%;text-align:center}
+.tl i{width:16px;height:16px;border-radius:50%;background:var(--gold)}
+.chan{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.chan div{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--gold2)}
+.chan span{color:var(--mutedD)}
+.dots{display:flex;gap:8px;flex-wrap:wrap}.dots i{width:40px;height:40px;border-radius:50%;border:1px solid rgba(236,232,226,.25)}
+.q{margin-bottom:24px}
+.q .qt{font:600 18px/1.3 var(--sans);margin-bottom:2px;color:var(--ink)}
 .q .hint{font-size:13.5px;color:var(--muted);margin-bottom:10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1px solid rgba(42,21,18,.28);background:transparent;border-radius:40px;padding:10px 16px;min-height:44px;cursor:pointer;font-size:15px;color:var(--ink);transition:background .15s,border-color .15s}
 .chip[aria-pressed=true]{background:var(--son);border-color:var(--son);color:#FBF3EC}
-.chip[aria-pressed=true]::before{content:"✓ ";}
-textarea{width:100%;min-height:96px;border:1px solid rgba(42,21,18,.28);border-radius:4px;background:#F6F3EE;padding:12px 14px;font-size:16px;color:var(--ink);resize:vertical}
-.dark textarea,.deep textarea{background:var(--lac2);color:var(--pearl);border-color:rgba(201,164,92,.4)}
-input[type=text]{border:1px solid rgba(201,164,92,.5);background:var(--lac2);border-radius:4px;padding:12px 14px;font-size:16px;min-height:48px;width:min(100%,340px)}
-.btn{border:1px solid var(--gold);background:var(--gold);color:var(--lac);font-weight:600;border-radius:40px;padding:12px 22px;min-height:48px;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--gold2)}
-.light .btn.ghost{color:var(--son);border-color:var(--son)}
+.chip[aria-pressed=true]::before{content:"✓ "}
+textarea{width:100%;min-height:90px;border:1px solid rgba(42,21,18,.28);border-radius:4px;background:#F6F3EE;padding:12px 14px;font-size:16px;color:var(--ink);resize:vertical}
 
 /* results */
 .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:28px 48px}
+.res h3{color:var(--gold2);font-size:20px;margin-bottom:10px}
 .rq{margin-bottom:18px}
-.rq .t{font-size:14.5px;color:var(--gold2);margin-bottom:8px;font-weight:500}
+.rq .t{font-size:14px;color:var(--mutedD);margin-bottom:8px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:14px;margin-bottom:5px}
 .row .lbl{position:relative;padding:5px 10px;z-index:0;color:var(--pearl)}
 .row .lbl i{position:absolute;inset:0 auto 0 0;background:rgba(168,50,42,.75);z-index:-1;border-radius:2px}
-.row .lbl.zero{color:var(--mutedD)}
+.row .lbl.zero{color:var(--mutedD);opacity:.7}
 .row b{text-align:right;font-variant-numeric:tabular-nums;color:var(--gold2)}
 .notes{margin-top:10px;font-size:14.5px;color:var(--mutedD)}
 .notes p{border-left:2px solid var(--gold);padding-left:12px;margin-bottom:10px}
 .notes b{color:var(--pearl);font-weight:500}
-.empty{color:var(--mutedD);font-style:italic}
 
 /* steps */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;counter-reset:st}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
 .steps div{padding:22px 22px 0 0;border-top:2px solid rgba(246,238,230,.5);margin-right:22px}
-.steps b{display:block;font:600 26px/1.2 var(--serif);margin-bottom:6px}
+.steps .n{font:500 56px/1 var(--serif);color:var(--gold2);display:block;margin-bottom:12px}
+.steps b{display:block;font-size:19px;margin-bottom:6px}
 .steps span{font-size:15px;color:#F3DCD2}
-.steps em{font:italic 500 18px var(--serif);color:var(--gold2);display:block;margin-bottom:8px}
 
 @media(max-width:640px){
   .bar{height:56px;gap:8px;background:inherit}.mark{display:none}.parts{margin-left:0}
-  body.lightslide .bar{background:var(--pearl)}.parts button{padding:8px;font-size:13px}
+  body.lightslide .bar{background:var(--pearl)}
+  .parts button{padding:8px;font-size:13px}
   .s{padding:80px 18px 88px}
-  .layer{grid-template-columns:56px minmax(0,1fr);padding:16px}.layer .ic{font-size:32px}
-  .agenda .n{font-size:44px}
 }
 </style>
 </head>
@@ -215,13 +290,13 @@ input[type=text]{border:1px solid rgba(201,164,92,.5);background:var(--lac2);bor
 
 <main class="deck" id="deck" tabindex="-1">
 
-<!-- 1. Cover -->
+<!-- Cover -->
 <section class="s deep" data-part="0">
   <div class="in cover">
     <div>
       <p class="part">Tài liệu thảo luận nội bộ, tháng 12/2026</p>
-      <h1>Bộ quà VTC <span>món quà kể chuyện thay mình</span></h1>
-      <p class="lead" style="margin-top:28px">Một buổi để cùng nhìn thị trường quà tặng doanh nghiệp, các xu hướng đang định hình nó, rồi lắng nghe định hướng của ban lãnh đạo cho bộ quà mang tên VTC.</p>
+      <h1>Bộ quà VTC <span>Món quà kể chuyện thay mình</span></h1>
+      <p class="lead" style="margin-top:28px">Cùng nhìn thị trường quà tặng doanh nghiệp, các xu hướng đang định hình nó, rồi lắng nghe định hướng của ban lãnh đạo cho bộ quà VTC.</p>
       <button class="btn" data-go="1">Bắt đầu</button>
     </div>
     <div class="boxart" aria-hidden="true">
@@ -233,13 +308,10 @@ input[type=text]{border:1px solid rgba(201,164,92,.5);background:var(--lac2);bor
           <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#E3C98E" stop-opacity=".55"/><stop offset="1" stop-color="#E3C98E" stop-opacity="0"/></radialGradient>
         </defs>
         <ellipse class="glow" cx="210" cy="160" rx="190" ry="90" fill="url(#halo)"/>
-        <!-- base -->
         <path d="M70 200 L210 250 L350 200 L350 330 L210 385 L70 330 Z" fill="url(#lac)"/>
         <path d="M210 250 L350 200 L350 330 L210 385 Z" fill="#26100E" opacity=".55"/>
         <path d="M190 243 L230 243 L230 378 L190 370 Z" fill="url(#gold)" opacity=".9"/>
-        <!-- gold leaf flecks -->
         <g fill="#E3C98E" opacity=".55"><rect x="96" y="262" width="6" height="3"/><rect x="120" y="300" width="4" height="4"/><rect x="290" y="280" width="5" height="3"/><rect x="318" y="246" width="3" height="5"/><rect x="150" y="330" width="5" height="2"/></g>
-        <!-- lid -->
         <g class="lid">
           <path d="M56 150 L210 205 L364 150 L364 178 L210 236 L56 178 Z" fill="#4A1C17"/>
           <path d="M56 150 L210 95 L364 150 L210 205 Z" fill="url(#lacTop)"/>
@@ -254,17 +326,15 @@ input[type=text]{border:1px solid rgba(201,164,92,.5);background:var(--lac2);bor
   </div>
 </section>
 
-<!-- 2. Agenda -->
+<!-- Agenda -->
 <section class="s dark" data-part="0">
   <div class="in">
     <p class="part">Lộ trình buổi thảo luận</p>
-    <h2>Đi từ chuẩn mực chung đến yêu cầu riêng của VTC</h2>
-    <p class="lead">Ba phần đầu là bối cảnh. Phần thứ tư là phần quan trọng nhất: mỗi câu hỏi đặt cạnh một chuẩn mực thị trường, để ban lãnh đạo chọn nhanh và ghi thêm yêu cầu.</p>
     <div class="agenda">
-      <button data-gopart="1"><span class="n">I</span><b>Lý thuyết bộ quà</b><span>Hộp quà doanh nghiệp là gì, gồm những lớp nào, phân loại ra sao</span></button>
-      <button data-gopart="2"><span class="n">II</span><b>Thị trường</b><span>Dòng quà phổ biến, kiểu hộp, phong cách và bài học từ Nhật, Trung, Hàn</span></button>
-      <button data-gopart="3"><span class="n">III</span><b>Xu hướng</b><span>Màu, ngôn ngữ thiết kế, món đồ được chuộng, bền vững, văn hoá, cá nhân hoá</span></button>
-      <button data-gopart="4"><span class="n">IV</span><b>Khảo sát nội bộ</b><span>Số lượng, ngân sách, người nhận, dịp tặng, câu chuyện và concept</span></button>
+      <button data-gopart="1"><span class="n">I</span><b>Lý thuyết bộ quà</b><span>Vai trò, cấu trúc, phân cấp</span></button>
+      <button data-gopart="2"><span class="n">II</span><b>Thị trường</b><span>Dòng quà, kiểu hộp, phong cách, Nhật – Trung – Hàn</span></button>
+      <button data-gopart="3"><span class="n">III</span><b>Xu hướng</b><span>Màu, thiết kế, vật phẩm, bền vững, cá nhân hoá</span></button>
+      <button data-gopart="4"><span class="n">IV</span><b>Khảo sát nội bộ</b><span>Ý kiến của ban lãnh đạo cho bộ quà VTC</span></button>
     </div>
   </div>
 </section>
@@ -273,25 +343,30 @@ input[type=text]{border:1px solid rgba(201,164,92,.5);background:var(--lac2);bor
 <section class="s light" data-part="1">
   <div class="in">
     <p class="part">Phần I. Lý thuyết bộ quà</p>
-    <h2>Quà doanh nghiệp là một kênh truyền thông nằm trong tay người nhận</h2>
-    <p class="lead">Khác với quà cá nhân, hộp quà doanh nghiệp làm cùng lúc ba việc: cảm ơn một mối quan hệ, nhắc tên thương hiệu trong nhiều tháng sau, và cho thấy doanh nghiệp tự nhìn mình như thế nào.</p>
-    <div class="grid g3">
-      <div class="item"><div class="k">Gắn kết quan hệ</div><h3>Lời cảm ơn có hình hài</h3><p>Ghi nhận đối tác, khách hàng, nhân sự vào những thời điểm có ý nghĩa với họ: Tết, ngày kỷ niệm, một dự án vừa xong.</p></div>
-      <div class="item"><div class="k">Hiện diện thương hiệu</div><h3>Ở lại lâu hơn quảng cáo</h3><p>Một vật phẩm dùng được sẽ nằm trên bàn làm việc hay trong căn bếp nhiều tháng, mỗi lần dùng là một lần nhắc tên.</p></div>
-      <div class="item"><div class="k">Tuyên ngôn văn hoá</div><h3>Doanh nghiệp tự giới thiệu mình</h3><p>Chất liệu, màu sắc, cách gói và lời nhắn nói thay doanh nghiệp: trang trọng hay gần gũi, truyền thống hay đổi mới.</p></div>
+    <h2>Quà doanh nghiệp làm ba việc cùng lúc</h2>
+    <div class="tiles big" style="--tw:260px;margin-top:40px">
+      <div class="tile"><div class="ib" data-ic="heart"></div><h3>Gắn kết quan hệ</h3><p>Lời cảm ơn có hình hài, đến đúng dịp có ý nghĩa với người nhận.</p></div>
+      <div class="tile"><div class="ib" data-ic="eye"></div><h3>Hiện diện thương hiệu</h3><p>Món đồ dùng được nhắc tên doanh nghiệp suốt nhiều tháng.</p></div>
+      <div class="tile"><div class="ib" data-ic="book"></div><h3>Tuyên ngôn văn hoá</h3><p>Chất liệu, màu sắc, lời nhắn nói thay doanh nghiệp là ai.</p></div>
     </div>
   </div>
 </section>
 
 <section class="s dark" data-part="1">
-  <div class="in">
-    <p class="part">Phần I. Lý thuyết bộ quà</p>
-    <h2>Ba lớp của một bộ quà</h2>
-    <p class="lead">Người nhận chạm vào lớp ngoài trước, giữ lại lớp giữa, và nhớ lâu nhất lớp trong cùng. Thiết kế tốt là khi cả ba lớp cùng kể một câu chuyện.</p>
-    <div class="layers">
-      <div class="layer l1"><div class="ic">1</div><div><h3>Bao bì và trải nghiệm mở hộp</h3><p>Kiểu hộp, chất liệu, màu, cách đóng mở, giấy lót, dây buộc. Đây là ấn tượng ba giây đầu tiên.</p></div></div>
-      <div class="layer l2"><div class="ic">2</div><div><h3>Vật phẩm bên trong</h3><p>Món quà chính và các món đi kèm, được chọn theo người nhận, theo dịp và theo ngân sách.</p></div></div>
-      <div class="layer l3"><div class="ic">3</div><div><h3>Thông điệp và câu chuyện</h3><p>Thiệp, lời chúc của lãnh đạo, tờ giới thiệu nguồn gốc, mã QR mở video. Phần này biến món đồ thành món quà.</p></div></div>
+  <div class="in lay">
+    <div>
+      <p class="part">Phần I. Lý thuyết bộ quà</p>
+      <h2>Ba lớp của một bộ quà</h2>
+      <p class="lead">Chạm lớp ngoài trước, nhớ lâu nhất lớp trong cùng.</p>
+      <div class="legend">
+        <div><i style="background:var(--lac3)"></i><div><h3>Bao bì</h3><p>Kiểu hộp, chất liệu, cách mở. Ấn tượng ba giây đầu.</p></div></div>
+        <div><i style="background:var(--lac2)"></i><div><h3>Vật phẩm</h3><p>Chọn theo người nhận, dịp tặng, ngân sách.</p></div></div>
+        <div><i style="background:var(--son)"></i><div><h3>Câu chuyện</h3><p>Thiệp, lời chúc, mã QR. Biến món đồ thành món quà.</p></div></div>
+      </div>
+    </div>
+    <div class="nest" aria-label="Sơ đồ ba lớp lồng nhau: bao bì ngoài cùng, vật phẩm ở giữa, câu chuyện ở trong cùng">
+      <span class="tag">Bao bì</span>
+      <div><span class="tag">Vật phẩm</span><div>Câu chuyện</div></div>
     </div>
   </div>
 </section>
@@ -299,33 +374,32 @@ input[type=text]{border:1px solid rgba(201,164,92,.5);background:var(--lac2);bor
 <section class="s light" data-part="1">
   <div class="in">
     <p class="part">Phần I. Lý thuyết bộ quà</p>
-    <h2>Phân loại theo người nhận và mức đầu tư</h2>
-    <p class="lead">Hầu hết doanh nghiệp không làm một hộp cho tất cả. Họ chia cấp, giữ chung một ngôn ngữ thiết kế và thay đổi độ phức tạp theo từng cấp.</p>
-    <div class="scroll">
-    <table>
-      <thead><tr><th style="width:18%">Cấp quà</th><th style="width:26%">Người nhận thường gặp</th><th style="width:28%">Bao bì</th><th>Vật phẩm</th></tr></thead>
-      <tbody>
-        <tr><td>Đặc biệt</td><td>Lãnh đạo cơ quan quản lý, đối tác chiến lược</td><td>Hộp cứng thủ công, gỗ hoặc sơn mài, đánh số riêng</td><td>Ít món, giá trị cao, có tính sưu tầm hoặc làng nghề</td></tr>
-        <tr><td>Cao cấp</td><td>Khách hàng lớn, đối tác thân thiết</td><td>Hộp cứng bồi giấy mỹ thuật, ép kim, nam châm</td><td>Bộ 3 đến 5 món đặc sản hoặc lifestyle</td></tr>
-        <tr><td>Tiêu chuẩn</td><td>Khách hàng, đối tác rộng</td><td>Hộp cứng hoặc hộp gấp in nhận diện</td><td>Bộ thực phẩm, trà, đồ dùng thiết thực</td></tr>
-        <tr><td>Nội bộ</td><td>Cán bộ nhân viên</td><td>Túi vải hoặc hộp gấp tái sử dụng</td><td>Thiết thực, có thể cho tự chọn</td></tr>
-      </tbody>
-    </table>
+    <h2>Bốn cấp quà, một ngôn ngữ thiết kế</h2>
+    <div class="pyr" style="margin-top:32px">
+      <div class="r"><div class="b" style="width:42%;background:#5A231D">Đặc biệt</div><div class="t"><b>Lãnh đạo cơ quan quản lý, đối tác chiến lược</b><span>Hộp thủ công, gỗ, sơn mài, đánh số riêng</span></div></div>
+      <div class="r"><div class="b" style="width:60%;background:#7E2A23">Cao cấp</div><div class="t"><b>Khách hàng lớn, đối tác thân thiết</b><span>Hộp cứng giấy mỹ thuật, ép kim, nam châm</span></div></div>
+      <div class="r"><div class="b" style="width:78%;background:var(--son)">Tiêu chuẩn</div><div class="t"><b>Khách hàng, đối tác rộng</b><span>Hộp cứng hoặc hộp gấp in nhận diện</span></div></div>
+      <div class="r"><div class="b" style="width:96%;background:#B9665A">Nội bộ</div><div class="t"><b>Cán bộ nhân viên</b><span>Túi vải, hộp gấp dùng lại, có thể tự chọn quà</span></div></div>
     </div>
+    <div class="axisnote"><span>Càng lên cao: ít hộp hơn, đầu tư mỗi hộp nhiều hơn</span><span>Càng xuống thấp: số lượng lớn, ưu tiên thiết thực</span></div>
   </div>
 </section>
 
 <section class="s dark" data-part="1">
-  <div class="in">
-    <p class="part">Phần I. Lý thuyết bộ quà</p>
-    <h2>Năm câu hỏi mà mọi bộ quà phải trả lời</h2>
-    <p class="lead">Đây cũng là khung của phần khảo sát ở cuối buổi.</p>
-    <div class="grid g3">
-      <div class="item"><div class="k">Tặng ai</div><p>Người nhận là ai, họ đã nhận những gì từ nơi khác, điều gì sẽ khiến họ thấy được quan tâm.</p></div>
-      <div class="item"><div class="k">Vào dịp nào</div><p>Tết, kỷ niệm, sự kiện hay ký kết. Dịp tặng quyết định thời gian sản xuất và giọng điệu.</p></div>
-      <div class="item"><div class="k">Nói điều gì</div><p>Một câu chuyện rõ ràng về doanh nghiệp, đủ ngắn để người nhận kể lại được.</p></div>
-      <div class="item"><div class="k">Trông thế nào</div><p>Concept, màu, chất liệu và kiểu hộp phải khớp với câu chuyện, không chỉ đẹp.</p></div>
-      <div class="item"><div class="k">Bao nhiêu</div><p>Số lượng và ngân sách đặt ra giới hạn cho tất cả những lựa chọn trên.</p></div>
+  <div class="in wheelwrap">
+    <div>
+      <p class="part">Phần I. Lý thuyết bộ quà</p>
+      <h2>Năm câu hỏi mọi bộ quà phải trả lời</h2>
+      <p class="lead">Đây cũng là khung của phần khảo sát cuối buổi.</p>
+    </div>
+    <div class="wheel">
+      <svg class="lines" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#C9A45C" stroke-width=".3" stroke-dasharray="1 1"><line x1="50" y1="50" x2="50" y2="14"/><line x1="50" y1="50" x2="84" y2="39"/><line x1="50" y1="50" x2="71" y2="79"/><line x1="50" y1="50" x2="29" y2="79"/><line x1="50" y1="50" x2="16" y2="39"/></g></svg>
+      <div class="hub">Bộ quà</div>
+      <div class="nd" style="left:50%;top:14%"><div class="ib" data-ic="people"></div><b>Tặng ai</b><span>Người nhận</span></div>
+      <div class="nd" style="left:84%;top:39%"><div class="ib" data-ic="cal"></div><b>Dịp nào</b><span>Thời điểm, thời hạn</span></div>
+      <div class="nd" style="left:71%;top:79%"><div class="ib" data-ic="chat"></div><b>Nói gì</b><span>Câu chuyện</span></div>
+      <div class="nd" style="left:29%;top:79%"><div class="ib" data-ic="palette"></div><b>Trông thế nào</b><span>Concept</span></div>
+      <div class="nd" style="left:16%;top:39%"><div class="ib" data-ic="coin"></div><b>Bao nhiêu</b><span>Số lượng, ngân sách</span></div>
     </div>
   </div>
 </section>
@@ -334,15 +408,23 @@ input[type=text]{border:1px solid rgba(201,164,92,.5);background:var(--lac2);bor
 <section class="s light" data-part="2">
   <div class="in">
     <p class="part">Phần II. Thị trường</p>
-    <h2>Những dòng hộp quà doanh nghiệp phổ biến ở Việt Nam</h2>
-    <p class="lead">Thị trường quà doanh nghiệp xoay quanh sáu nhóm chính. Phần lớn các bộ quà hiện nay kết hợp hai, ba nhóm trong cùng một hộp.</p>
-    <div class="grid g3">
-      <div class="item"><div class="k">Ẩm thực nhập khẩu</div><p>Rượu vang, bánh kẹo, hạt dinh dưỡng. Dòng quen thuộc nhất, dễ chọn nhưng cũng dễ bị lẫn với quà của nơi khác.</p></div>
-      <div class="item"><div class="k">Đặc sản vùng miền</div><p>Trà Shan tuyết, cà phê Tây Nguyên, mứt, hạt điều, mắc ca. Kể được câu chuyện địa phương và nguồn gốc.</p></div>
-      <div class="item"><div class="k">Sức khoẻ</div><p>Yến, sâm, mật ong, đông trùng hạ thảo. Được ưa chuộng cho người nhận lớn tuổi và cấp quản lý.</p></div>
-      <div class="item"><div class="k">Lifestyle và văn phòng</div><p>Bình giữ nhiệt, sổ da, bút, phụ kiện công nghệ. Dùng hằng ngày nên thương hiệu hiện diện lâu.</p></div>
-      <div class="item"><div class="k">Thủ công làng nghề</div><p>Gốm Bát Tràng, sơn mài, lụa, mây tre. Mang giá trị văn hoá và tính sưu tầm, hợp với cấp quà cao.</p></div>
-      <div class="item"><div class="k">Trải nghiệm</div><p>Voucher nghỉ dưỡng, ẩm thực, workshop. Đang tăng nhưng thường đi kèm một hộp vật lý để còn có khoảnh khắc trao quà.</p></div>
+    <h2>Sáu dòng quà doanh nghiệp phổ biến</h2>
+    <div class="mapwrap">
+      <div class="map" role="img" aria-label="Bản đồ định vị sáu dòng quà theo mức giá trị và tính biểu tượng">
+        <span class="pt" style="left:16%;bottom:28%"><svg class="ic" data-i="pen"></svg>Lifestyle, văn phòng</span>
+        <span class="pt" style="left:32%;bottom:46%"><svg class="ic" data-i="gift"></svg>Ẩm thực nhập khẩu</span>
+        <span class="pt" style="left:36%;bottom:74%"><svg class="ic" data-i="heart"></svg>Sức khoẻ</span>
+        <span class="pt hi" style="left:62%;bottom:40%"><svg class="ic" data-i="cup"></svg>Đặc sản vùng miền</span>
+        <span class="pt r" style="left:68%;bottom:60%"><svg class="ic" data-i="ticket"></svg>Trải nghiệm</span>
+        <span class="pt hi r" style="left:80%;bottom:84%"><svg class="ic" data-i="vase"></svg>Thủ công làng nghề</span>
+        <span class="ax x0">Thiết thực</span><span class="ax x1">Biểu tượng, câu chuyện</span>
+        <span class="ax y0">Phổ thông</span><span class="ax y1">Cao cấp</span>
+      </div>
+      <div class="side">
+        <b>Hộp quà hiện nay kết hợp hai, ba dòng</b>
+        <p>Hai dòng tô đỏ kể được câu chuyện Việt rõ nhất, đang được nhiều doanh nghiệp chọn làm điểm nhấn.</p>
+        <p class="small">Vị trí trên bản đồ là đánh giá định tính để thảo luận.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -351,23 +433,21 @@ input[type=text]{border:1px solid rgba(201,164,92,.5);background:var(--lac2);bor
   <div class="in">
     <p class="part">Phần II. Thị trường</p>
     <h2>Kiểu hộp quyết định khoảnh khắc mở quà</h2>
-    <p class="lead">Mỗi cấu trúc hộp tạo ra một nhịp mở khác nhau, và có chi phí khác nhau.</p>
-    <div class="boxes" id="boxes"></div>
+    <div class="boxes" id="boxes" style="margin-top:32px"></div>
   </div>
 </section>
 
 <section class="s dark" data-part="2">
   <div class="in">
     <p class="part">Phần II. Thị trường</p>
-    <h2>Năm phong cách thiết kế đang chiếm lĩnh</h2>
-    <p class="lead">Phong cách không chỉ là thẩm mỹ. Nó định vị doanh nghiệp trong mắt người nhận.</p>
-    <div class="grid g3">
-      <div class="item"><div class="k">Tối giản cao cấp</div><p>Một hoặc hai màu, nhiều khoảng trống, logo dập chìm hoặc ép kim nhỏ. Sang nhờ chất liệu chứ không nhờ hoạ tiết.</p></div>
-      <div class="item"><div class="k">Di sản, truyền thống</div><p>Hoạ tiết cổ, chất liệu sơn mài, gỗ, lụa. Dễ trang trọng nhưng cần làm mới để không thành sao chép.</p></div>
-      <div class="item"><div class="k">Đương đại, hợp tác nghệ sĩ</div><p>Mời hoạ sĩ, nhà thiết kế vẽ riêng. Mỗi năm một bộ sưu tập, người nhận có lý do để giữ hộp.</p></div>
-      <div class="item"><div class="k">Thiên nhiên, bền vững</div><p>Giấy kraft, giấy tái chế, sợi tự nhiên, màu đất. Thể hiện trách nhiệm, phù hợp doanh nghiệp có cam kết ESG.</p></div>
-      <div class="item"><div class="k">Công nghệ, tương lai</div><p>Ánh kim, gradient, mã QR hoặc chip NFC dẫn đến nội dung số. Hợp với doanh nghiệp truyền thông và công nghệ.</p></div>
-      <div class="item"><div class="k">Điều chung</div><p>Các bộ quà được nhớ đến hiếm khi chỉ theo một phong cách. Chúng chọn một phong cách chủ đạo và mượn một chi tiết từ phong cách khác.</p></div>
+    <h2>Năm phong cách thiết kế chủ đạo</h2>
+    <p class="lead">Bộ quà được nhớ đến thường chọn một phong cách chính và mượn một chi tiết từ phong cách khác.</p>
+    <div class="moods">
+      <div class="mood"><div class="pal"><i style="background:#F0EEE9"></i><i style="background:#D9D2C6"></i><i style="background:#C9A45C;flex:.35"></i></div><div class="c"><h3>Tối giản cao cấp</h3><p>Ít màu, nhiều khoảng trống, logo dập chìm.</p></div></div>
+      <div class="mood"><div class="pal"><i style="background:#5A231D"></i><i style="background:#A8322A"></i><i style="background:#C9A45C;flex:.5"></i></div><div class="c"><h3>Di sản, truyền thống</h3><p>Hoạ tiết cổ, sơn mài, gỗ, lụa.</p></div></div>
+      <div class="mood"><div class="pal"><i style="background:#E9B44C"></i><i style="background:#2F5D8A"></i><i style="background:#D9634C"></i></div><div class="c"><h3>Đương đại, nghệ sĩ</h3><p>Hoạ sĩ vẽ riêng, mỗi năm một bộ sưu tập.</p></div></div>
+      <div class="mood"><div class="pal"><i style="background:#B79C7A"></i><i style="background:#7E9C8E"></i><i style="background:#E7E0D2"></i></div><div class="c"><h3>Thiên nhiên, bền vững</h3><p>Giấy kraft, sợi tự nhiên, màu đất.</p></div></div>
+      <div class="mood"><div class="pal"><i style="background:#1B2030"></i><i style="background:#8A93A8"></i><i style="background:#C7CED9"></i></div><div class="c"><h3>Công nghệ, tương lai</h3><p>Ánh kim, mã QR, chip NFC dẫn tới nội dung số.</p></div></div>
     </div>
   </div>
 </section>
@@ -375,40 +455,18 @@ input[type=text]{border:1px solid rgba(201,164,92,.5);background:var(--lac2);bor
 <section class="s deep" data-part="2">
   <div class="in">
     <p class="part">Phần II. Thị trường</p>
-    <h2>Học gì từ Nhật Bản, Trung Quốc, Hàn Quốc</h2>
-    <p class="lead">Ba nền văn hoá tặng quà lâu đời, mỗi nơi giỏi một điều.</p>
-    <div class="asia">
-      <div class="ac">
-        <div class="flag">日</div>
-        <h3>Nhật Bản: nghi thức của việc gói</h3>
-        <ul>
-          <li>Hai mùa quà lớn: Ochugen giữa năm và Oseibo cuối năm, gửi cho người đã giúp đỡ mình.</li>
-          <li>Giấy noshi và dây mizuhiki trên hộp cho biết dịp tặng và tên người gửi.</li>
-          <li>Hộp gỗ kiri cho đồ quý, khăn furoshiki gói thay giấy và dùng lại được.</li>
-          <li>Bánh wagashi đổi theo mùa, bao bì cũng đổi theo mùa.</li>
-        </ul>
-        <div class="take">Bài học: trình tự mở hộp là một phần của món quà.</div>
-      </div>
-      <div class="ac">
-        <div class="flag">中</div>
-        <h3>Trung Quốc: văn hoá trong hình thức mới</h3>
-        <ul>
-          <li>Trào lưu Quốc triều (Guochao) đưa hoạ tiết, điển tích truyền thống vào thiết kế trẻ, hiện đại.</li>
-          <li>Các bảo tàng như Cố Cung làm sản phẩm văn hoá sáng tạo, biến di sản thành quà tặng.</li>
-          <li>Quy chuẩn GB 23350-2021 giới hạn số lớp và khoảng trống của bao bì thực phẩm, chấm dứt kiểu hộp bánh trung thu phô trương.</li>
-        </ul>
-        <div class="take">Bài học: văn hoá được kể lại bằng ngôn ngữ của hôm nay, và sang không có nghĩa là nhiều lớp.</div>
-      </div>
-      <div class="ac">
-        <div class="flag">한</div>
-        <h3>Hàn Quốc: bộ quà theo mùa lễ</h3>
-        <ul>
-          <li>Seollal và Chuseok là hai mùa "seonmul set": bộ thịt bò Hanwoo, hồng sâm, trái cây, dầu ăn.</li>
-          <li>Khăn bojagi gói quà truyền thống, được các thương hiệu làm mới như một lớp bao bì dùng lại.</li>
-          <li>Các chuỗi bách hoá chuyển dần sang bao bì giấy và hộp tái sử dụng cho mùa lễ.</li>
-        </ul>
-        <div class="take">Bài học: chia bộ quà rõ theo cấp và theo dịp, chuẩn hoá để sản xuất số lượng lớn.</div>
-      </div>
+    <h2>Học từ Nhật Bản, Trung Quốc, Hàn Quốc</h2>
+    <div class="scroll" style="margin-top:24px">
+    <table class="mx">
+      <thead><tr><th></th><th>Nhật Bản</th><th>Trung Quốc</th><th>Hàn Quốc</th></tr></thead>
+      <tbody>
+        <tr><th>Mùa quà</th><td>Ochugen giữa năm, Oseibo cuối năm</td><td>Tết, Trung thu</td><td>Seollal, Chuseok</td></tr>
+        <tr><th>Cách gói</th><td>Giấy noshi, dây mizuhiki, khăn furoshiki, hộp gỗ kiri</td><td>Hoạ tiết truyền thống vẽ lại theo lối trẻ (Guochao)</td><td>Khăn bojagi, bộ quà "seonmul set" chia sẵn theo cấp</td></tr>
+        <tr><th>Điểm mạnh</th><td>Nghi thức mở hộp, quà đổi theo mùa</td><td>Di sản thành sản phẩm sáng tạo, như của bảo tàng Cố Cung</td><td>Chuẩn hoá, sản xuất số lượng lớn</td></tr>
+        <tr><th>Ràng buộc</th><td>Tối giản, tránh phô trương</td><td>Quy chuẩn GB 23350-2021 giới hạn số lớp bao bì</td><td>Bách hoá chuyển dần sang bao bì giấy, dùng lại</td></tr>
+        <tr class="take"><th>Bài học</th><td>Trình tự mở hộp là một phần của món quà</td><td>Kể văn hoá bằng ngôn ngữ hôm nay, sang không cần nhiều lớp</td><td>Chia cấp rõ ràng, dễ nhân bản</td></tr>
+      </tbody>
+    </table>
     </div>
   </div>
 </section>
@@ -417,32 +475,31 @@ input[type=text]{border:1px solid rgba(201,164,92,.5);background:var(--lac2);bor
 <section class="s dark" data-part="3">
   <div class="in">
     <p class="part">Phần III. Xu hướng</p>
-    <h2>Tông màu: lắng lại, ấm hơn, ít phô trương</h2>
-    <p class="lead">Pantone chọn Cloud Dancer, một sắc trắng, làm màu của năm 2026. Đây là lần đầu tiên màu của năm là màu trắng, tín hiệu cho xu hướng tìm sự tĩnh lặng giữa một thế giới quá tải. Với quà Tết, đỏ và vàng vẫn còn đó nhưng trầm hơn và đi cùng nền trung tính.</p>
+    <h2>Tông màu lắng lại, ít phô trương</h2>
+    <div class="fact"><span class="num">2026</span><p>Lần đầu tiên Pantone chọn một sắc trắng, Cloud Dancer, làm màu của năm.</p></div>
     <div class="swatches">
-      <div class="sw"><i style="background:#F0EEE9"></i><div><b>Trắng mây</b><span>Gần Cloud Dancer. Nền sạch cho ép kim, dập nổi.</span></div></div>
-      <div class="sw"><i style="background:#9E3B2E"></i><div><b>Đỏ son trầm</b><span>Thay đỏ tươi. Vẫn là Tết nhưng điềm đạm.</span></div></div>
-      <div class="sw"><i style="background:#C9A45C"></i><div><b>Vàng lá</b><span>Ánh kim mờ thay vàng bóng.</span></div></div>
-      <div class="sw"><i style="background:#7E9C8E"></i><div><b>Xanh ngọc celadon</b><span>Gợi gốm men, trà, thiên nhiên.</span></div></div>
-      <div class="sw"><i style="background:#6B4A3A"></i><div><b>Nâu mocha</b><span>Màu của năm 2025, vẫn hợp chất liệu tự nhiên.</span></div></div>
-      <div class="sw"><i style="background:#22100E"></i><div><b>Cánh gián sơn mài</b><span>Chiều sâu, sang trọng, rất Việt.</span></div></div>
+      <div class="sw"><i style="background:#F0EEE9"></i><div><b>Trắng mây</b><span>Gần Cloud Dancer</span></div></div>
+      <div class="sw"><i style="background:#9E3B2E"></i><div><b>Đỏ son trầm</b><span>Tết điềm đạm</span></div></div>
+      <div class="sw"><i style="background:#C9A45C"></i><div><b>Vàng lá</b><span>Ánh kim mờ</span></div></div>
+      <div class="sw"><i style="background:#7E9C8E"></i><div><b>Xanh celadon</b><span>Gốm men, trà</span></div></div>
+      <div class="sw"><i style="background:#6B4A3A"></i><div><b>Nâu mocha</b><span>Màu năm 2025</span></div></div>
+      <div class="sw"><i style="background:#130907;outline:1px solid rgba(201,164,92,.3);outline-offset:-1px"></i><div><b>Cánh gián</b><span>Sơn mài Việt</span></div></div>
     </div>
-    <p class="src">Nguồn: <a href="https://www.pantone.com/articles/press-releases/pantone-announces-color-of-the-year-2026-cloud-dancer">Pantone, 12/2025</a>. Bảng màu còn lại là gợi ý tổng hợp để thảo luận.</p>
+    <p class="src">Nguồn: <a href="https://www.pantone.com/articles/press-releases/pantone-announces-color-of-the-year-2026-cloud-dancer">Pantone, 12/2025</a>. Các màu còn lại là gợi ý tổng hợp.</p>
   </div>
 </section>
 
 <section class="s light" data-part="3">
   <div class="in">
     <p class="part">Phần III. Xu hướng</p>
-    <h2>Ngôn ngữ thiết kế đang được dùng nhiều</h2>
-    <p class="lead">Sang trọng giờ đến từ cảm giác khi chạm vào, không phải từ số lượng chi tiết.</p>
-    <div class="grid g3">
-      <div class="item"><div class="k">Chất liệu xúc giác</div><p>Giấy mỹ thuật có vân, dập nổi, dập chìm, ép kim mờ. Người nhận cảm thấy giá trị trước khi mở hộp.</p></div>
-      <div class="item"><div class="k">Typography làm chủ đạo</div><p>Chữ lớn, ít hình, đôi khi chỉ một câu chúc được sắp chữ đẹp là đủ.</p></div>
-      <div class="item"><div class="k">Hoạ tiết văn hoá cách điệu</div><p>Lấy từ di sản nhưng vẽ lại bằng nét hiện đại: hình học hoá, giản lược, một màu.</p></div>
-      <div class="item"><div class="k">Minh hoạ vẽ tay</div><p>Hợp tác với hoạ sĩ trong nước, tạo cảm giác riêng có và có câu chuyện tác giả.</p></div>
-      <div class="item"><div class="k">Lớp số trên hộp giấy</div><p>Mã QR hoặc chip NFC mở video lời chúc, câu chuyện thương hiệu, hay trải nghiệm thực tế tăng cường.</p></div>
-      <div class="item"><div class="k">Hộp có đời sống thứ hai</div><p>Hộp thành hộp đựng đồ, khay, khung tranh. Thiết kế để người nhận không nỡ bỏ đi.</p></div>
+    <h2>Sang trọng đến từ cảm giác chạm</h2>
+    <div class="tiles" style="--tw:300px;margin-top:36px">
+      <div class="tile"><div class="ib" data-ic="layers"></div><h3>Chất liệu xúc giác</h3><p>Giấy có vân, dập nổi, ép kim mờ.</p></div>
+      <div class="tile"><div class="ib" data-ic="type"></div><h3>Chữ làm chủ đạo</h3><p>Một câu chúc sắp chữ đẹp là đủ.</p></div>
+      <div class="tile"><div class="ib" data-ic="pattern"></div><h3>Hoạ tiết cách điệu</h3><p>Di sản vẽ lại bằng nét hiện đại.</p></div>
+      <div class="tile"><div class="ib" data-ic="brush"></div><h3>Minh hoạ vẽ tay</h3><p>Hợp tác hoạ sĩ trong nước.</p></div>
+      <div class="tile"><div class="ib" data-ic="qr"></div><h3>Lớp số trên hộp giấy</h3><p>QR, NFC mở video lời chúc.</p></div>
+      <div class="tile"><div class="ib" data-ic="box"></div><h3>Hộp có đời sống thứ hai</h3><p>Thành hộp đựng đồ, khay, khung tranh.</p></div>
     </div>
     <p class="src">Tham khảo: <a href="https://www.brandsvietnam.com/congdong/topic/xu-huong-qua-tet-2026-dich-chuyen-tu-vat-pham-sang-trai-nghiem-thuong-hieu">Brands Vietnam</a>, <a href="https://baolamdong.vn/xu-huong-qua-tang-tet-cho-khach-hang-sang-trong-2026-424133.html">Báo Lâm Đồng</a>.</p>
   </div>
@@ -451,17 +508,21 @@ input[type=text]{border:1px solid rgba(201,164,92,.5);background:var(--lac2);bor
 <section class="s dark" data-part="3">
   <div class="in">
     <p class="part">Phần III. Xu hướng</p>
-    <h2>Những món người nhận thực sự dùng</h2>
-    <p class="lead">Xu hướng chung là ít món hơn, giá trị sử dụng cao hơn. Giỏ quà tinh gọn, có gốc Việt và tốt cho sức khoẻ đang thay thế giỏ quà nhiều món nhập khẩu.</p>
-    <div class="grid g4">
-      <div class="item"><div class="k">Trà và cà phê đặc sản</div><p>Có vùng trồng, có người làm, dễ kể chuyện.</p></div>
-      <div class="item"><div class="k">Thực phẩm sức khoẻ</div><p>Yến, sâm, mật ong, hạt dinh dưỡng, ít đường.</p></div>
-      <div class="item"><div class="k">Đồ công nghệ thiết thực</div><p>Tai nghe, sạc dự phòng, bộ cáp, loa nhỏ.</p></div>
-      <div class="item"><div class="k">Đồ dùng làm việc</div><p>Sổ, bút, bình giữ nhiệt, phụ kiện bàn làm việc.</p></div>
-      <div class="item"><div class="k">Sản phẩm làng nghề</div><p>Cốc gốm, khay sơn mài, khăn lụa, đồ mây tre.</p></div>
-      <div class="item"><div class="k">Đồ chăm sóc bản thân</div><p>Nến thơm, tinh dầu, đồ dệt tự nhiên.</p></div>
-      <div class="item"><div class="k">Quà tự chọn</div><p>Người nhận chọn món trong danh mục doanh nghiệp đã duyệt.</p></div>
-      <div class="item"><div class="k">Trải nghiệm</div><p>Voucher nghỉ dưỡng, ẩm thực, workshop thủ công.</p></div>
+    <h2>Ít món hơn, dùng được hơn</h2>
+    <div class="shift">
+      <div class="from">Giỏ nhiều món, chủ yếu nhập khẩu</div>
+      <svg viewBox="0 0 64 24" aria-hidden="true"><path d="M2 12h58M50 4l10 8-10 8"/></svg>
+      <div class="to">Hộp tinh gọn, gốc Việt, tốt cho sức khoẻ</div>
+    </div>
+    <div class="tiles" style="--tw:200px">
+      <div class="tile"><div class="ib" data-ic="cup"></div><h3>Trà, cà phê đặc sản</h3></div>
+      <div class="tile"><div class="ib" data-ic="heart"></div><h3>Thực phẩm sức khoẻ</h3></div>
+      <div class="tile"><div class="ib" data-ic="phones"></div><h3>Đồ công nghệ thiết thực</h3></div>
+      <div class="tile"><div class="ib" data-ic="pen"></div><h3>Đồ dùng làm việc</h3></div>
+      <div class="tile"><div class="ib" data-ic="vase"></div><h3>Sản phẩm làng nghề</h3></div>
+      <div class="tile"><div class="ib" data-ic="candle"></div><h3>Chăm sóc bản thân</h3></div>
+      <div class="tile"><div class="ib" data-ic="grid"></div><h3>Quà tự chọn</h3></div>
+      <div class="tile"><div class="ib" data-ic="ticket"></div><h3>Trải nghiệm</h3></div>
     </div>
     <p class="src">Tham khảo: <a href="https://www.sggp.org.vn/xu-huong-gio-qua-tet-2026-cua-doanh-nghiep-va-nguoi-tieu-dung-hien-dai-post833632.html">Báo SGGP</a>, <a href="https://www.vcci.com.vn/tin-tuc/thi-truong-qua-tet-xu-huong-tu-chon-tu-dong-goi-duoc-quan-tam">VCCI</a>.</p>
   </div>
@@ -470,25 +531,12 @@ input[type=text]{border:1px solid rgba(201,164,92,.5);background:var(--lac2);bor
 <section class="s light" data-part="3">
   <div class="in">
     <p class="part">Phần III. Xu hướng</p>
-    <h2>Bền vững và văn hoá đi cùng nhau</h2>
-    <p class="lead">Hai xu hướng này gặp nhau ở chất liệu: nhiều vật liệu làng nghề vốn đã tự nhiên, bền và dùng lại được.</p>
-    <div class="grid g2">
-      <div>
-        <h3>Bền vững</h3>
-        <div class="grid" style="gap:14px;margin-top:14px">
-          <div class="item"><div class="k">Giảm lớp, giảm khoảng trống</div><p>Ít lớp bao bì hơn, vừa khít với vật phẩm, bỏ mút xốp và màng nhựa.</p></div>
-          <div class="item"><div class="k">Vật liệu có chứng nhận</div><p>Giấy FSC, giấy tái chế, mực gốc nước hoặc gốc đậu nành.</p></div>
-          <div class="item"><div class="k">Hộp dùng lại</div><p>Hộp, túi vải, khăn gói có công năng sau khi mở quà.</p></div>
-        </div>
-      </div>
-      <div>
-        <h3>Văn hoá</h3>
-        <div class="grid" style="gap:14px;margin-top:14px">
-          <div class="item"><div class="k">Chất liệu làng nghề</div><p>Sơn mài, gốm, lụa, giấy dó, mây tre trong vai trò bao bì hoặc vật phẩm.</p></div>
-          <div class="item"><div class="k">Hoạ tiết và điển tích</div><p>Hoa văn trống đồng, tranh dân gian, con giáp của năm, vẽ lại theo cách hiện đại.</p></div>
-          <div class="item"><div class="k">Câu chuyện người làm</div><p>Giới thiệu nghệ nhân, vùng trồng, làng nghề đứng sau từng món quà.</p></div>
-        </div>
-      </div>
+    <h2>Bền vững và văn hoá gặp nhau ở chất liệu</h2>
+    <div class="venn" style="margin-top:28px">
+      <div class="c c1"></div><div class="c c2"></div>
+      <div class="z z1"><h3>Bền vững</h3><ul><li>Ít lớp, vừa khít vật phẩm</li><li>Giấy FSC, giấy tái chế</li><li>Mực gốc nước</li><li>Bỏ mút xốp, màng nhựa</li></ul></div>
+      <div class="z z3"><ul><li>Chất liệu làng nghề</li><li>Hộp, khăn gói dùng lại</li></ul></div>
+      <div class="z z2"><h3>Văn hoá</h3><ul><li>Sơn mài, gốm, lụa, giấy dó</li><li>Hoạ tiết, điển tích, con giáp</li><li>Câu chuyện nghệ nhân</li><li>Vùng trồng, làng nghề</li></ul></div>
     </div>
   </div>
 </section>
@@ -496,14 +544,14 @@ input[type=text]{border:1px solid rgba(201,164,92,.5);background:var(--lac2);bor
 <section class="s son" data-part="3">
   <div class="in">
     <p class="part">Phần III. Xu hướng</p>
-    <p class="quote">Người nhận muốn cảm thấy món quà này được chọn cho chính họ.</p>
-    <p class="lead">Cá nhân hoá đang đi từ in tên lên hộp sang những cách sâu hơn.</p>
-    <div class="grid g4">
-      <div class="item" style="border-top-color:rgba(246,238,230,.5)"><div class="k" style="color:var(--gold2)">In tên người nhận</div><p style="color:#F3DCD2">Trên hộp, thiệp hoặc vật phẩm. Mức cơ bản, chi phí thấp.</p></div>
-      <div class="item" style="border-top-color:rgba(246,238,230,.5)"><div class="k" style="color:var(--gold2)">Thư tay của lãnh đạo</div><p style="color:#F3DCD2">Một dòng viết tay có giá trị hơn mọi lớp ép kim.</p></div>
-      <div class="item" style="border-top-color:rgba(246,238,230,.5)"><div class="k" style="color:var(--gold2)">Quà theo hồ sơ</div><p style="color:#F3DCD2">Chọn món theo sở thích, tuổi, vai trò của từng nhóm người nhận.</p></div>
-      <div class="item" style="border-top-color:rgba(246,238,230,.5)"><div class="k" style="color:var(--gold2)">Video lời chúc riêng</div><p style="color:#F3DCD2">Mã QR mở lời chúc gửi riêng cho đối tác hoặc từng đơn vị.</p></div>
+    <h2>Cá nhân hoá: từ in tên đến quà cho riêng một người</h2>
+    <div class="stairs" style="margin-top:32px">
+      <div style="height:34%"><div class="st"><svg class="ic" data-i="tag"></svg><b>In tên người nhận</b><span>Trên hộp, thiệp, vật phẩm</span></div></div>
+      <div style="height:56%"><div class="st"><svg class="ic" data-i="mail"></svg><b>Thư tay của lãnh đạo</b><span>Một dòng viết tay</span></div></div>
+      <div style="height:78%"><div class="st"><svg class="ic" data-i="people"></svg><b>Quà theo hồ sơ</b><span>Theo sở thích, vai trò</span></div></div>
+      <div style="height:100%"><div class="st"><svg class="ic" data-i="video"></svg><b>Video lời chúc riêng</b><span>QR mở lời chúc cho từng đối tác</span></div></div>
     </div>
+    <div class="stairs-ax"><span>Cơ bản, chi phí thấp</span><span>Sâu sắc, đòi hỏi chuẩn bị</span></div>
   </div>
 </section>
 
@@ -512,11 +560,9 @@ input[type=text]{border:1px solid rgba(201,164,92,.5);background:var(--lac2);bor
   <div class="in">
     <p class="part">Phần IV. Khảo sát nội bộ</p>
     <h2>Giờ đến lượt ban lãnh đạo</h2>
-    <p class="lead">Sáu chủ đề tiếp theo, mỗi chủ đề có chuẩn thị trường bên trái và các lựa chọn bên phải. Anh chị bấm chọn những gì đúng với mong muốn cho bộ quà VTC, có thể chọn nhiều, và ghi thêm yêu cầu cụ thể. Ý kiến tự động lưu và được tổng hợp ở slide cuối.</p>
-    <div class="who">
-      <span class="status" id="saveState">Đang kết nối…</span>
-    </div>
-    <p class="small" style="margin-top:18px" id="privacy">Ý kiến được lưu kèm tên tài khoản của người trả lời và mọi người mở deck này đều xem được phần tổng hợp.</p>
+    <p class="lead">Sáu chủ đề. Mỗi chủ đề có chuẩn thị trường bên trái, lựa chọn bên phải. Bấm chọn, ghi thêm yêu cầu, ý kiến tự lưu và được tổng hợp ở cuối.</p>
+    <div class="who"><span class="status" id="saveState">Đang kết nối…</span></div>
+    <p class="small" style="margin-top:18px">Ý kiến được lưu kèm tên tài khoản. Mọi người mở deck đều xem được phần tổng hợp.</p>
   </div>
 </section>
 
@@ -536,12 +582,11 @@ input[type=text]{border:1px solid rgba(201,164,92,.5);background:var(--lac2);bor
   <div class="in">
     <p class="part">Bước tiếp theo</p>
     <h2>Từ ý kiến hôm nay đến bộ quà hoàn chỉnh</h2>
-    <p class="lead">Sau buổi thảo luận, nhóm dự án tổng hợp ý kiến thành bản brief và đề xuất các hướng concept để ban lãnh đạo chọn.</p>
-    <div class="steps">
-      <div><em>Bước 1</em><b>Chốt brief</b><span>Số lượng, ngân sách, người nhận, dịp và thời hạn.</span></div>
-      <div><em>Bước 2</em><b>Hai đến ba concept</b><span>Mỗi concept gồm câu chuyện, bảng màu, kiểu hộp, danh mục vật phẩm.</span></div>
-      <div><em>Bước 3</em><b>Mẫu thử và báo giá</b><span>Làm mẫu hộp thật, báo giá theo từng cấp.</span></div>
-      <div><em>Bước 4</em><b>Sản xuất và trao quà</b><span>Theo dõi tiến độ, đóng gói, cá nhân hoá, giao tận tay.</span></div>
+    <div class="steps" style="margin-top:32px">
+      <div><span class="n">1</span><b>Chốt brief</b><span>Số lượng, ngân sách, người nhận, dịp, thời hạn</span></div>
+      <div><span class="n">2</span><b>Hai, ba concept</b><span>Câu chuyện, màu, kiểu hộp, vật phẩm</span></div>
+      <div><span class="n">3</span><b>Mẫu thử, báo giá</b><span>Mẫu hộp thật, giá theo từng cấp</span></div>
+      <div><span class="n">4</span><b>Sản xuất, trao quà</b><span>Đóng gói, cá nhân hoá, giao tận tay</span></div>
     </div>
   </div>
 </section>
@@ -558,54 +603,94 @@ input[type=text]{border:1px solid rgba(201,164,92,.5);background:var(--lac2);bor
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+/* icons */
+const IC={
+ heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+ eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ book:'<path d="M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/>',
+ people:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3 0 5 2 5 5"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+ palette:'<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.5-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="11" cy="7" r="1"/><circle cx="16" cy="8.5" r="1"/>',
+ coin:'<ellipse cx="12" cy="7" rx="8" ry="3"/><path d="M4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+ gift:'<rect x="3" y="8" width="18" height="4"/><rect x="5" y="12" width="14" height="9"/><path d="M12 8v13M12 8C9 3 6 5 8 8M12 8c3-5 6-3 4 0"/>',
+ cup:'<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h2a2 2 0 0 1 0 4h-2M8 3v3M12 3v3"/>',
+ phones:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/>',
+ pen:'<path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/>',
+ vase:'<path d="M9 3h6M10 3v3c-4 2-5 6-4 10 1 3 3 5 6 5s5-2 6-5c1-4 0-8-4-10V3"/>',
+ candle:'<path d="M12 3c2 3 2 5 0 6-2-1-2-3 0-6zM9 11h6v10H9z"/>',
+ grid:'<rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/>',
+ ticket:'<path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/>',
+ layers:'<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17l9 5 9-5"/>',
+ type:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',
+ pattern:'<path d="M12 3l9 9-9 9-9-9zM12 8l4 4-4 4-4-4z"/>',
+ brush:'<path d="M14 4l6 6-8 8H6v-6zM4 20l2-2"/>',
+ qr:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M17 20h4v-3"/>',
+ box:'<path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/>',
+ tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+ mail:'<rect x="3" y="6" width="18" height="13" rx="1"/><path d="M3 7l9 6 9-6"/>',
+ video:'<rect x="3" y="6" width="13" height="12" rx="1"/><path d="M16 10l5-3v10l-5-3z"/>',
+ card:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M7 10h10M7 14h6"/>'
+};
+const svg=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||''}</svg>`;
+document.querySelectorAll('[data-ic]').forEach(e=>e.innerHTML=svg(e.dataset.ic));
+document.querySelectorAll('svg[data-i]').forEach(e=>{e.setAttribute('viewBox','0 0 24 24');e.setAttribute('aria-hidden','true');e.innerHTML=IC[e.dataset.i]||''});
+
 /* box types */
+const LV=['','Thấp','Vừa','Cao'];
 const BOXES=[
- ['Nắp rời âm dương','Thân và nắp tách rời. Cổ điển, chắc chắn, dễ làm nhiều cỡ.','<rect x="30" y="50" width="140" height="60" fill="#A8322A"/><rect x="24" y="22" width="152" height="24" fill="#22100E"/>'],
- ['Nam châm mở sách','Nắp gập như bìa sách, khép bằng nam châm. Phổ biến nhất ở phân khúc cao cấp.','<rect x="30" y="50" width="140" height="60" fill="#A8322A"/><path d="M30 50 L170 50 L150 14 L50 14 Z" fill="#22100E"/>'],
- ['Ngăn kéo','Kéo ra từ một vỏ ngoài. Tạo nhịp mở chậm, hợp với đồ nhỏ tinh xảo.','<rect x="24" y="40" width="120" height="66" fill="#22100E"/><rect x="104" y="48" width="72" height="52" fill="#A8322A"/>'],
- ['Mở hai cánh','Hai cánh mở sang hai bên như cửa. Kịch tính, hợp với dịp trang trọng.','<rect x="60" y="22" width="80" height="88" fill="#A8322A"/><path d="M60 22 L22 34 L22 98 L60 110 Z" fill="#22100E"/><path d="M140 22 L178 34 L178 98 L140 110 Z" fill="#22100E"/>'],
- ['Hộp gỗ, sơn mài','Thủ công, bền, dùng lại được. Chi phí và thời gian sản xuất cao nhất.','<rect x="30" y="40" width="140" height="70" rx="4" fill="#22100E"/><rect x="30" y="40" width="140" height="14" fill="#C9A45C"/>'],
- ['Gói vải','Furoshiki hay bojagi. Khăn gói trở thành một món quà thứ hai.','<path d="M40 104 L160 104 L150 52 L50 52 Z" fill="#A8322A"/><path d="M100 52 C80 20 60 26 76 46 M100 52 C120 20 140 26 124 46" stroke="#22100E" stroke-width="10" fill="none" stroke-linecap="round"/>']
+ ['Nắp rời âm dương','Cổ điển, chắc chắn, dễ làm nhiều cỡ.',1,'<rect x="30" y="50" width="140" height="60" fill="#A8322A"/><rect x="24" y="22" width="152" height="24" fill="#22100E"/>'],
+ ['Nam châm mở sách','Phổ biến nhất ở phân khúc cao cấp.',2,'<rect x="30" y="50" width="140" height="60" fill="#A8322A"/><path d="M30 50 L170 50 L150 14 L50 14 Z" fill="#22100E"/>'],
+ ['Ngăn kéo','Nhịp mở chậm, hợp đồ nhỏ tinh xảo.',2,'<rect x="24" y="40" width="120" height="66" fill="#22100E"/><rect x="104" y="48" width="72" height="52" fill="#A8322A"/>'],
+ ['Mở hai cánh','Kịch tính, hợp dịp trang trọng.',3,'<rect x="60" y="22" width="80" height="88" fill="#A8322A"/><path d="M60 22 L22 34 L22 98 L60 110 Z" fill="#22100E"/><path d="M140 22 L178 34 L178 98 L140 110 Z" fill="#22100E"/>'],
+ ['Gỗ, sơn mài','Thủ công, bền, dùng lại được.',3,'<rect x="30" y="40" width="140" height="70" rx="4" fill="#22100E"/><rect x="30" y="40" width="140" height="14" fill="#C9A45C"/>'],
+ ['Gói vải','Khăn gói thành món quà thứ hai.',1,'<path d="M40 104 L160 104 L150 52 L50 52 Z" fill="#A8322A"/><path d="M100 52 C80 20 60 26 76 46 M100 52 C120 20 140 26 124 46" stroke="#22100E" stroke-width="10" fill="none" stroke-linecap="round"/>']
 ];
-document.getElementById('boxes').innerHTML=BOXES.map(b=>`<div class="bx"><svg viewBox="0 0 200 120" aria-hidden="true">${b[2]}</svg><h3>${b[0]}</h3><p>${b[1]}</p></div>`).join('');
+document.getElementById('boxes').innerHTML=BOXES.map(b=>`<div class="bx"><svg viewBox="0 0 200 120" aria-hidden="true">${b[3]}</svg><h3>${b[0]}</h3><p>${b[1]}</p><div class="meter" aria-label="Chi phí tương đối: ${LV[b[2]]}">${[1,2,3].map(k=>`<i class="${k<=b[2]?'on':''}"></i>`).join('')}<em>Chi phí ${LV[b[2]].toLowerCase()}</em></div></div>`).join('');
 
 /* survey definition */
 const TOPICS=[
- {id:'qty',title:'Số lượng hộp quà',head:'Bao nhiêu hộp, chia mấy cấp?',
-  std:['Doanh nghiệp thường chia quà thành 2 đến 3 cấp, giữ chung một ngôn ngữ thiết kế.','Hộp thiết kế riêng có chi phí cố định cho khuôn bế, bản in và mẫu thử, nên số lượng càng lớn thì đơn giá mỗi hộp càng giảm.','Làm một khung thiết kế dùng được cho nhiều dịp giúp tiết kiệm và tạo nhận diện lâu dài.'],
+ {id:'qty',title:'Số lượng hộp quà',head:'bao nhiêu hộp, chia mấy cấp?',
+  viz:`<div class="viz"><svg viewBox="0 0 300 130" style="width:100%;height:auto" aria-label="Minh hoạ: đơn giá mỗi hộp giảm khi số lượng tăng"><path d="M20 10V115H290" stroke="#6E5A55" fill="none"/><path d="M24 18C60 80 110 98 286 106" stroke="#C9A45C" stroke-width="2.5" fill="none"/></svg><div class="scale-l"><span>Đơn giá mỗi hộp</span><span>Số lượng tăng</span></div><div class="cap">Minh hoạ: chi phí khuôn, bản in, mẫu thử chia cho nhiều hộp hơn.</div></div>`,
+  std:['Thường chia 2 đến 3 cấp, chung một ngôn ngữ thiết kế.','Khung thiết kế dùng nhiều dịp giúp tiết kiệm và nhận diện lâu dài.'],
   qs:[
    {id:'total',q:'Tổng số hộp dự kiến cho đợt gần nhất',multi:false,opts:['Dưới 100','100 đến 300','300 đến 1.000','Trên 1.000','Chưa xác định']},
    {id:'tiers',q:'Nên chia thành mấy cấp quà',multi:false,opts:['Một mẫu chung','2 cấp','3 cấp','Theo từng nhóm người nhận']},
    {id:'reuse',q:'Phạm vi sử dụng thiết kế',multi:false,opts:['Chỉ cho một dịp','Khung chung, đổi chi tiết theo dịp','Bộ sưu tập ra mắt mỗi năm']}
   ]},
- {id:'budget',title:'Ngân sách',head:'Đầu tư bao nhiêu cho mỗi hộp?',
-  std:['Mốc thường gặp trên thị trường quà doanh nghiệp (mỗi hộp, gồm bao bì và vật phẩm): phổ thông dưới 1 triệu, trung cấp 1 đến 3 triệu, cao cấp 3 đến 5 triệu, đặc biệt trên 5 triệu đồng.','Đây là mốc để thảo luận, con số thực tế cần báo giá theo thiết kế và số lượng.','Bao bì thiết kế riêng có thể chiếm phần đáng kể trong giá mỗi hộp.'],
+ {id:'budget',title:'Ngân sách',head:'đầu tư bao nhiêu cho mỗi hộp?',
+  viz:`<div class="viz"><div class="scale"><div style="background:#B9665A">Phổ thông</div><div style="background:#A8322A">Trung cấp</div><div style="background:#7E2A23">Cao cấp</div><div style="background:#5A231D">Đặc biệt</div></div><div class="scale-l"><span>Dưới 1 tr</span><span>1–3 tr</span><span>3–5 tr</span><span>Trên 5 tr</span></div><div class="cap">Mốc tham khảo mỗi hộp, gồm bao bì và vật phẩm. Cần báo giá thực tế.</div></div>`,
+  std:['Bao bì thiết kế riêng có thể chiếm phần đáng kể trong giá mỗi hộp.'],
   qs:[
    {id:'per',q:'Mức ngân sách mỗi hộp cho cấp quà chính',multi:true,hint:'Chọn nhiều mức nếu có nhiều cấp',opts:['Dưới 1 triệu','1 đến 3 triệu','3 đến 5 triệu','Trên 5 triệu']},
    {id:'split',q:'Tỷ trọng giữa bao bì và vật phẩm',multi:false,opts:['Ưu tiên vật phẩm, bao bì vừa đủ','Cân bằng hai phần','Bao bì là điểm nhấn chính']},
    {id:'total',q:'Tổng ngân sách',multi:false,opts:['Đã có con số','Cần đề xuất phương án theo từng mức','Chưa xác định']}
   ]},
- {id:'aud',title:'Đối tượng nhận quà',head:'Bộ quà này dành cho ai?',
-  std:['Người nhận quyết định gần như mọi thứ: vật phẩm, giọng điệu, mức đầu tư.','Đối tác và khách hàng lớn thường nhận rất nhiều quà dịp Tết, nên điều làm họ nhớ là sự khác biệt và tính cá nhân.','Quà cho nhân sự nội bộ ưu tiên tính thiết thực và cảm giác được ghi nhận.'],
+ {id:'aud',title:'Đối tượng nhận quà',head:'bộ quà này dành cho ai?',
+  viz:`<div class="viz"><div class="chan"><div>${svg('people')}<span>Cơ quan quản lý</span></div><div>${svg('card')}<span>Đối tác</span></div><div>${svg('coin')}<span>Khách hàng</span></div><div>${svg('heart')}<span>Nhân sự</span></div></div></div>`,
+  std:['Đối tác lớn nhận rất nhiều quà dịp Tết: điều họ nhớ là sự khác biệt.','Quà nội bộ ưu tiên thiết thực và cảm giác được ghi nhận.'],
   qs:[
    {id:'who',q:'Nhóm người nhận',multi:true,opts:['Lãnh đạo cơ quan quản lý','Đối tác chiến lược','Khách hàng, nhà quảng cáo','Nghệ sĩ, khách mời','Cán bộ nhân viên','Đối tác quốc tế']},
    {id:'feel',q:'Người nhận nên cảm thấy điều gì khi mở hộp',multi:true,opts:['Được trân trọng','Bất ngờ vì sự sáng tạo','VTC hiện đại, công nghệ','VTC gắn với văn hoá Việt','Món quà dùng được lâu']}
   ]},
- {id:'occ',title:'Dịp tặng quà',head:'Tặng vào những dịp nào?',
-  std:['Tết Nguyên đán là mùa quà lớn nhất, cần chốt thiết kế sớm vì nhà in và nhà cung cấp đều quá tải.','Hộp quà sự kiện, kỷ niệm có thể dùng chung khung thiết kế với hộp Tết để tiết kiệm.','Một bộ quà thiết kế riêng thường cần vài tuần đến vài tháng từ lúc chốt concept đến khi giao.'],
+ {id:'occ',title:'Dịp tặng quà',head:'tặng vào những dịp nào?',
+  viz:`<div class="viz"><div class="tl"><div><i></i>Chốt concept</div><div><i></i>Mẫu thử</div><div><i></i>Sản xuất</div><div><i></i>Giao quà</div></div><div class="cap" style="margin-top:12px">Từ concept đến giao hàng thường mất vài tuần đến vài tháng.</div></div>`,
+  std:['Tết là mùa cao điểm của nhà in và nhà cung cấp: nên chốt sớm.','Hộp sự kiện, kỷ niệm có thể dùng chung khung với hộp Tết.'],
   qs:[
    {id:'when',q:'Dịp tặng',multi:true,opts:['Tết Nguyên đán','Trung thu','Kỷ niệm thành lập','Sự kiện, lễ trao giải','Ký kết hợp tác','Tri ân cuối năm','Đón khách quốc tế']},
    {id:'time',q:'Thời gian cần có hàng',multi:false,opts:['Trong 1 tháng','1 đến 3 tháng','Trên 3 tháng']}
   ]},
  {id:'story',title:'Câu chuyện muốn kể',head:'VTC muốn người nhận nhớ điều gì?',
-  std:['Những bộ quà được nhớ đến đều có một câu chuyện ngắn, rõ, kể lại được trong một câu.','Câu chuyện có thể nằm ở thiệp, ở tờ giới thiệu, ở mã QR, hoặc tốt nhất là ở chính vật phẩm.','Với một doanh nghiệp truyền thông, lớp nội dung số là lợi thế tự nhiên.'],
+  viz:`<div class="viz"><div class="chan"><div>${svg('mail')}<span>Thiệp lời chúc</span></div><div>${svg('book')}<span>Tờ câu chuyện</span></div><div>${svg('qr')}<span>Mã QR, video</span></div><div>${svg('gift')}<span>Chính vật phẩm</span></div></div><div class="cap" style="margin-top:12px">Bốn cách đưa câu chuyện đến người nhận.</div></div>`,
+  std:['Câu chuyện tốt ngắn, rõ, người nhận kể lại được trong một câu.','Là doanh nghiệp truyền thông, lớp nội dung số là lợi thế tự nhiên.'],
   qs:[
    {id:'theme',q:'Chủ đề câu chuyện',multi:true,opts:['Hành trình và lịch sử VTC','Truyền thông số, công nghệ','Kết nối, lan toả','Văn hoá Việt qua lăng kính hiện đại','Trách nhiệm xã hội, bền vững','Con người VTC']},
    {id:'tone',q:'Giọng điệu',multi:false,opts:['Trang trọng, chuẩn mực','Ấm áp, gần gũi','Sáng tạo, bất ngờ','Tinh tế, kiệm lời']},
    {id:'carry',q:'Câu chuyện đến người nhận qua',multi:true,opts:['Thiệp lời chúc của lãnh đạo','Tờ câu chuyện in kèm','Mã QR mở video','Chính vật phẩm']}
   ]},
- {id:'concept',title:'Concept thiết kế',head:'Bộ quà VTC trông như thế nào?',
-  std:['Phong cách chủ đạo: tối giản cao cấp, di sản, đương đại, bền vững hoặc công nghệ.','Màu xu hướng: trắng mây, đỏ son trầm, vàng lá, xanh celadon.','Kiểu hộp phổ biến ở phân khúc cao cấp: nam châm mở sách, ngăn kéo, hộp gỗ.'],
+ {id:'concept',title:'Concept thiết kế',head:'bộ quà VTC trông như thế nào?',
+  viz:`<div class="viz"><div class="dots"><i style="background:#F0EEE9"></i><i style="background:#9E3B2E"></i><i style="background:#C9A45C"></i><i style="background:#7E9C8E"></i><i style="background:#6B4A3A"></i><i style="background:#130907"></i></div><div class="cap">Bảng màu xu hướng ở Phần III.</div></div>`,
+  std:['Năm phong cách: tối giản, di sản, đương đại, bền vững, công nghệ.','Phân khúc cao cấp chuộng hộp nam châm, ngăn kéo, hộp gỗ.'],
   qs:[
    {id:'style',q:'Phong cách chủ đạo',multi:true,hint:'Chọn tối đa hai',max:2,opts:['Tối giản cao cấp','Di sản, truyền thống','Đương đại, hợp tác nghệ sĩ','Thiên nhiên, bền vững','Công nghệ, tương lai']},
    {id:'color',q:'Hướng màu',multi:true,opts:['Đỏ son, vàng lá','Trắng, trung tính','Xanh ngọc celadon','Màu nhận diện VTC','Đen, ánh kim']},
@@ -620,9 +705,9 @@ slot.outerHTML=TOPICS.map((t,i)=>`
 <section class="s light" data-part="4" data-topic="${t.id}">
  <div class="in">
   <p class="part">Phần IV. Khảo sát nội bộ, chủ đề ${i+1} trên ${TOPICS.length}</p>
-  <h2>${t.title}: ${t.head.charAt(0).toLowerCase()+t.head.slice(1)}</h2>
+  <h2>${t.title}: ${t.head}</h2>
   <div class="sv">
-   <div class="std"><div class="k">Chuẩn mực thị trường</div><ul>${t.std.map(s=>`<li>${s}</li>`).join('')}</ul></div>
+   <div class="std"><div class="k">Chuẩn mực thị trường</div>${t.viz||''}<ul>${t.std.map(s=>`<li>${s}</li>`).join('')}</ul></div>
    <div>
     ${t.qs.map(q=>`<div class="q" role="group" aria-labelledby="q-${t.id}-${q.id}">
       <div class="qt" id="q-${t.id}-${q.id}">${q.q}</div>
@@ -677,7 +762,7 @@ fromHash();addEventListener('hashchange',fromHash);sync();
 /* survey state */
 const saveState=document.getElementById('saveState');
 let mine={answers:{},notes:{}};
-let all={};          // id -> data
+let all={};
 let me=null,db=null,user=null,timer=null,saving=false,dirty=false;
 const LKEY='vtc-gift-survey-v1';
 try{const l=JSON.parse(localStorage.getItem(LKEY)||'null');if(l&&l.answers)mine=l}catch(e){}
@@ -718,21 +803,21 @@ async function renderResults(){
   const n=ids.length;
   document.getElementById('resLead').textContent=n?`${n} người đã trả lời. Thanh màu cho biết số người chọn mỗi phương án.`:'Chưa có ý kiến nào. Bấm chọn ở các slide khảo sát, kết quả sẽ hiện ở đây.';
   if(user&&ids.length){try{names=await user.profiles(ids)||{}}catch(e){}}
-  const body=TOPICS.map(t=>{
+  document.getElementById('resBody').innerHTML=TOPICS.map(t=>{
     const qs=t.qs.map(q=>{
       const c=q.opts.map((o,k)=>ids.filter(id=>(all[id].answers?.[key(t.id,q.id)]||[]).includes(k)).length);
       const mx=Math.max(1,...c);
       return `<div class="rq"><div class="t">${esc(q.q)}</div>${q.opts.map((o,k)=>`<div class="row"><span class="lbl${c[k]?'':' zero'}"><i style="width:${c[k]/mx*100}%"></i>${esc(o)}</span><b>${c[k]}</b></div>`).join('')}</div>`;
     }).join('');
     const notes=ids.filter(id=>(all[id].notes?.[t.id]||'').trim()).map(id=>`<p><b>${esc((names[id]&&names[id].name)||(id===me?'Anh chị':'Một thành viên'))}:</b> ${esc(all[id].notes[t.id])}</p>`).join('');
-    return `<div><h3 style="color:var(--gold2)">${esc(t.title)}</h3>${qs}${notes?`<div class="notes">${notes}</div>`:''}</div>`;
+    return `<div><h3>${esc(t.title)}</h3>${qs}${notes?`<div class="notes">${notes}</div>`:''}</div>`;
   }).join('');
-  document.getElementById('resBody').innerHTML=body;
 }
 renderResults();
 document.getElementById('copyBtn').onclick=async()=>{
-  const ids=Object.keys(all).length?Object.keys(all):['_'];
-  const src=Object.keys(all).length?all:{_:mine};
+  const has=Object.keys(all).length;
+  const ids=has?Object.keys(all):['_'];
+  const src=has?all:{_:mine};
   let out='TỔNG HỢP KHẢO SÁT BỘ QUÀ VTC\n';
   TOPICS.forEach(t=>{out+=`\n${t.title}\n`;t.qs.forEach(q=>{const parts=q.opts.map((o,k)=>[o,ids.filter(id=>(src[id].answers?.[key(t.id,q.id)]||[]).includes(k)).length]).filter(x=>x[1]).map(x=>`${x[0]} (${x[1]})`);out+=`- ${q.q}: ${parts.join(', ')||'chưa có'}\n`});ids.forEach(id=>{const v=(src[id].notes?.[t.id]||'').trim();if(v)out+=`  Ý kiến: ${v}\n`})});
   const cs=document.getElementById('copyState');cs.hidden=false;
