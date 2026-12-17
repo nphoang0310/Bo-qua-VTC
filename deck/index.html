@@ -343,6 +343,20 @@ textarea{width:100%;min-height:90px;border:1px solid rgba(42,21,18,.28);border-r
 .verview p{margin:0 0 4px}
 .verview .vb{color:var(--pearl)}
 
+/* text edit mode */
+.editctl{margin-right:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.editbtn,.editbar button{border:1px solid var(--gold);background:rgba(34,16,14,.75);color:var(--gold2);border-radius:40px;padding:8px 16px;min-height:44px;cursor:pointer;font-size:14px}
+.editbtn[aria-pressed=true]{background:var(--gold);color:var(--lac);font-weight:600}
+.editbar{font-size:13px;color:var(--mutedD);background:rgba(34,16,14,.85);padding:6px 6px 6px 14px;border-radius:40px;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.editbar[hidden],.editbtn[hidden]{display:none}
+.editbar button{min-height:36px;padding:4px 12px;font-size:13px}
+.editbar button:disabled{opacity:.4;cursor:default}
+#editState{color:var(--gold2)}
+body.editing [data-eid]{outline:1px dashed rgba(201,164,92,.7);outline-offset:3px;cursor:text}
+body.editing [data-eid].edited{outline:1px solid #3FA090}
+body.editing [data-eid]:focus{outline:2px solid var(--gold2);background:rgba(201,164,92,.10)}
+@media(max-width:640px){.editbar{display:none!important}}
+
 /* results */
 .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:28px 48px}
 .res h3{color:var(--gold2);font-size:20px;margin-bottom:10px}
@@ -382,7 +396,7 @@ textarea{width:100%;min-height:90px;border:1px solid rgba(42,21,18,.28);border-r
 <main class="deck" id="deck" tabindex="-1">
 
 <!-- Cover -->
-<section class="s deep" data-part="0">
+<section class="s deep" data-part="0" id="cover">
   <div class="in cover">
     <div>
       <p class="part">Tài liệu thảo luận nội bộ, tháng 12/2026</p>
@@ -418,7 +432,7 @@ textarea{width:100%;min-height:90px;border:1px solid rgba(42,21,18,.28);border-r
 </section>
 
 <!-- Agenda -->
-<section class="s dark" data-part="0">
+<section class="s dark" data-part="0" id="agenda">
   <div class="in">
     <p class="part">Lộ trình buổi thảo luận</p>
     <div class="agenda">
@@ -756,7 +770,7 @@ textarea{width:100%;min-height:90px;border:1px solid rgba(42,21,18,.28);border-r
   </div>
 </section>
 
-<section class="s son" data-part="4">
+<section class="s son" data-part="4" id="next">
   <div class="in">
     <p class="part">Bước tiếp theo</p>
     <h2>Từ ý kiến hôm nay đến bộ quà hoàn chỉnh</h2>
@@ -772,6 +786,10 @@ textarea{width:100%;min-height:90px;border:1px solid rgba(42,21,18,.28);border-r
 </main>
 
 <footer class="foot">
+  <div class="editctl">
+    <button class="editbtn" id="editBtn" type="button" aria-pressed="false" hidden>Sửa chữ</button>
+    <span class="editbar" id="editBar" hidden>Bấm vào chữ để sửa, Enter để lưu. <button type="button" id="restoreBtn" disabled>Khôi phục chữ gốc</button> <span id="editState" role="status"></span></span>
+  </div>
   <span class="count" id="count">1 / 1</span>
   <button class="nav" id="prev" aria-label="Slide trước">‹</button>
   <button class="nav" id="next" aria-label="Slide sau">›</button>
@@ -975,10 +993,10 @@ deck.addEventListener('scroll',()=>requestAnimationFrame(sync),{passive:true});
 prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g)go(+g.dataset.go);
-  const gp=e.target.closest('[data-gopart]');if(gp)go(slides.findIndex(s=>+s.dataset.part===+gp.dataset.gopart));
+  const gp=e.target.closest('[data-gopart]');if(gp&&!(document.body.classList.contains('editing')&&gp.closest('.agenda')))go(slides.findIndex(s=>+s.dataset.part===+gp.dataset.gopart));
 });
 document.addEventListener('keydown',e=>{
-  if(e.target.matches('textarea,input'))return;
+  if(e.target.matches('textarea,input')||e.target.isContentEditable)return;
   if(['ArrowRight','PageDown'].includes(e.key)||(e.key===' '&&!e.target.matches('button'))){e.preventDefault();go(cur+1)}
   if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
   if(e.key==='Home')go(0);if(e.key==='End')go(slides.length-1);
@@ -1105,6 +1123,53 @@ document.addEventListener('change',async e=>{
 });
 document.addEventListener('click',async e=>{const b=e.target.closest('.fig .rm');if(!b||!db)return;const f=b.closest('.fig');try{await db.doc('media/'+f.dataset.slot).delete();delete MEDIA[f.dataset.slot];paintMedia()}catch(err){}});
 
+
+/* text editing for editors */
+const TXT={},ORIG=new Map(),EDS=[];
+document.querySelectorAll('.s').forEach((sec,si)=>{
+  if(sec.matches('.ask,#results,#history'))return;
+  const sid=sec.id||('s'+si);let n=0;
+  sec.querySelectorAll('h1,h2,h3,p,li,td,th,span,b,div').forEach(el=>{
+    if(el.children.length||!el.textContent.trim())return;
+    if(el.closest('svg,figcaption,.chips,.status,.saveState,.mini,textarea,select,label'))return;
+    if(el.closest('button')&&!el.closest('.agenda'))return;
+    const id=sid+'__'+(n++);el.dataset.eid=id;ORIG.set(id,el.textContent);EDS.push(el);
+  });
+});
+function applyTexts(){EDS.forEach(el=>{const id=el.dataset.eid,o=ORIG.get(id),d=TXT[id],ok=d&&d.o===o;const want=ok?d.t:o;
+  if(document.activeElement!==el&&el.textContent!==want)el.textContent=want;el.classList.toggle('edited',!!ok)})}
+let editing=false,lastEl=null;
+const editBtn=document.getElementById('editBtn'),editBar=document.getElementById('editBar'),restoreBtn=document.getElementById('restoreBtn');
+const setEditState=t=>{document.getElementById('editState').textContent=t};
+function setEditing(on){
+  editing=on;document.body.classList.toggle('editing',on);
+  EDS.forEach(el=>{if(on){el.setAttribute('contenteditable','plaintext-only');if(el.contentEditable!=='plaintext-only')el.setAttribute('contenteditable','true');el.spellcheck=false}else el.removeAttribute('contenteditable')});
+  editBar.hidden=!on;editBtn.textContent=on?'Xong':'Sửa chữ';editBtn.setAttribute('aria-pressed',String(on));if(!on)setEditState('');
+}
+editBtn.onclick=()=>setEditing(!editing);
+document.addEventListener('focusin',e=>{const el=e.target.closest&&e.target.closest('[data-eid]');if(editing&&el){lastEl=el;restoreBtn.disabled=!el.classList.contains('edited')}});
+document.addEventListener('focusout',e=>{const el=e.target.closest&&e.target.closest('[data-eid]');if(editing&&el)saveText(el)});
+document.addEventListener('keydown',e=>{if(editing&&e.target.isContentEditable){if(e.key==='Enter'){e.preventDefault();e.target.blur()}if(e.key==='Escape'){const id=e.target.dataset.eid,d=TXT[id];e.target.textContent=d&&d.o===ORIG.get(id)?d.t:ORIG.get(id);e.target.blur()}}},true);
+document.addEventListener('paste',e=>{if(!e.target.isContentEditable)return;e.preventDefault();const t=(e.clipboardData||window.clipboardData).getData('text/plain').replace(/\s+/g,' ');document.execCommand('insertText',false,t)});
+async function saveText(el){
+  if(!db)return;
+  const id=el.dataset.eid,o=ORIG.get(id);let t=el.textContent.replace(/\s+/g,' ').trim();
+  if(!t){t=o;el.textContent=o}
+  const d=TXT[id],cur=d&&d.o===o?d.t:o;if(t===cur)return;
+  setEditState('Đang lưu…');
+  try{
+    if(t===o){await db.doc('texts/'+id).delete();delete TXT[id]}
+    else{t=t.slice(0,2000);await db.doc('texts/'+id).set({t,o,at:Date.now()});TXT[id]={t,o}}
+    applyTexts();setEditState('Đã lưu');restoreBtn.disabled=!el.classList.contains('edited');
+  }catch(err){setEditState('Chưa lưu được, hãy thử lại')}
+}
+restoreBtn.addEventListener('mousedown',e=>e.preventDefault());
+restoreBtn.onclick=async()=>{
+  if(!lastEl||!db)return;const id=lastEl.dataset.eid;
+  try{await db.doc('texts/'+id).delete();delete TXT[id];lastEl.textContent=ORIG.get(id);applyTexts();setEditState('Đã khôi phục chữ gốc');restoreBtn.disabled=true}
+  catch(err){setEditState('Chưa khôi phục được')}
+};
+
 /* results */
 let names={};
 const cnt=(ids,src,q)=>q.opts.map((o,k)=>ids.filter(id=>(src[id].answers?.[q.k]||[]).includes(k)).length);
@@ -1150,7 +1215,9 @@ document.getElementById('copyBtn').onclick=async()=>{
     else if(Object.keys(mine.answers).length||Object.keys(mine.notes).length){dirty=true;flush()}
     paint();
     saveState.textContent=snap.exists?'Đã tải ý kiến trước đó của anh chị':'Sẵn sàng ghi nhận ý kiến';
-    try{if(await u.canEdit())assets=await claude.use('assets')}catch(e){}
+    let ce=false;try{ce=await u.canEdit()}catch(e){}
+    if(ce){try{assets=await claude.use('assets')}catch(e){}editBtn.hidden=false}
+    db.collection('texts').onSnapshot(s=>{Object.keys(TXT).forEach(k=>delete TXT[k]);s.docs.forEach(x=>{TXT[x.id]=x.data()});applyTexts()},()=>{});
     paintMedia();
     db.collection('media').onSnapshot(s=>{const n={};s.docs.forEach(x=>{n[x.id]=x.data()});MEDIA=n;paintMedia()},()=>{});
     db.collection('responses').onSnapshot(s=>{
