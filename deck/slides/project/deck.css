@@ -157,3 +157,20 @@ section.son .stepn { color:#F3D9A6; }
 .ex svg, .ai svg { flex:none; }
 .stair { box-sizing:border-box; }
 .stairs { height:500px; margin-top:64px; }
+
+/* combined question slides */
+.qcols { display:flex; gap:64px; margin-top:32px; }
+.qcol { flex:1; display:flex; flex-direction:column; gap:18px; }
+.grp { font-weight:600; color:#A8322A; border-top:1px solid rgba(42,21,18,.25); padding-top:14px; }
+section.dense .qt { margin-bottom:8px; }
+section.dense .opts { gap:8px; }
+section.dense .opt { padding:3px 16px; }
+section.dense { padding-top:104px; }
+section.dense h2 { font-size:60px; }
+section.dense .qcols { margin-top:24px; }
+section.dense .qcol { gap:14px; }
+section.dense .grp { padding-top:10px; }
+section.dense .qt { font-size:24px; margin-bottom:6px; }
+section.dense .qt .hint { font-size:20px; }
+section.dense .opts { gap:6px; }
+section.dense .opt { font-size:21px; padding:2px 14px; }

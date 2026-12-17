@@ -1,1 +1,77 @@
-{"v": 5, "createdOnFiles": {"v": 1, "at": "2026-12-17T08:06:53Z"}, "lists": "css", "format": {"v": 1, "shared": ["project/deck.css"]}, "title": "Bộ quà VTC – bản chỉnh sửa", "order": ["cover", "agenda", "survey-start", "t-five", "ask-five", "t-factors", "ask-factors", "t-roles", "ask-roles", "t-layers", "ask-layers", "t-tiers", "ask-tiers", "t-map", "ask-map", "t-boxes", "ask-boxes", "t-styles", "ask-styles", "t-asia", "ask-asia", "t-colors", "ask-colors", "t-lang", "t-lang-ex", "ask-lang", "t-items", "ask-items", "t-venn", "ask-venn", "t-pers", "ask-pers", "results", "next"], "cover": "cover", "sections": {"s1": {"description": "Mở đầu: mục đích buổi thảo luận và cách tham gia khảo sát", "start": "cover"}, "s2": {"description": "Lý thuyết bộ quà, kèm câu hỏi", "start": "t-five"}, "s3": {"description": "Thị trường quà doanh nghiệp, kèm câu hỏi", "start": "t-map"}, "s4": {"description": "Xu hướng màu, thiết kế, vật phẩm, bền vững, cá nhân hoá, kèm câu hỏi", "start": "t-colors"}, "s5": {"description": "Tổng hợp ý kiến và bước tiếp theo", "start": "results"}}, "faces": {"cormorant-garamond": {"family": "Cormorant Garamond", "href": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap"}, "be-vietnam-pro": {"family": "Be Vietnam Pro", "href": "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap"}}, "designSystems": []}
+{
+  "v": 5,
+  "attachments": {},
+  "cover": "cover",
+  "createdOnFiles": {
+    "at": "2026-12-17T08:06:53Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "faces": {
+    "be-vietnam-pro": {
+      "family": "Be Vietnam Pro",
+      "href": "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap"
+    },
+    "cormorant-garamond": {
+      "family": "Cormorant Garamond",
+      "href": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap"
+    }
+  },
+  "format": {
+    "shared": [
+      "project/deck.css"
+    ],
+    "v": 1
+  },
+  "lists": "css",
+  "order": [
+    "cover",
+    "agenda",
+    "t-five",
+    "ask-five",
+    "t-roles",
+    "t-factors",
+    "ask-p1",
+    "t-tiers",
+    "t-map",
+    "ask-p2",
+    "t-boxes",
+    "t-styles",
+    "t-asia",
+    "t-colors",
+    "ask-p3",
+    "t-lang",
+    "t-lang-ex",
+    "t-items",
+    "t-venn",
+    "t-pers",
+    "ask-p4",
+    "results",
+    "next"
+  ],
+  "sections": {
+    "s1": {
+      "description": "Mở đầu: mục đích buổi thảo luận và cách tham gia khảo sát",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "Lý thuyết bộ quà, kèm câu hỏi",
+      "start": "t-five"
+    },
+    "s3": {
+      "before": null,
+      "description": "Thị trường quà doanh nghiệp, kèm câu hỏi",
+      "start": "ask-p2"
+    },
+    "s4": {
+      "before": null,
+      "description": "Xu hướng màu, thiết kế, vật phẩm, bền vững, cá nhân hoá, kèm câu hỏi",
+      "start": "ask-p3"
+    },
+    "s5": {
+      "description": "Tổng hợp ý kiến và bước tiếp theo",
+      "start": "results"
+    }
+  },
+  "title": "Bộ quà VTC – bản chỉnh sửa"
+}
