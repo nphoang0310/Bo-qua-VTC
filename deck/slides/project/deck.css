@@ -174,3 +174,9 @@ section.dense .qt { font-size:24px; margin-bottom:6px; }
 section.dense .qt .hint { font-size:20px; }
 section.dense .opts { gap:6px; }
 section.dense .opt { font-size:21px; padding:2px 14px; }
+
+/* tidy option grid */
+.opts { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.opt { border-radius:8px; padding:6px 16px; line-height:1.3; display:flex; align-items:center; }
+section.dense .opts { grid-template-columns:repeat(2,1fr); gap:6px 8px; }
+section.dense .opt { font-size:22px; padding:5px 14px; border-radius:8px; }
