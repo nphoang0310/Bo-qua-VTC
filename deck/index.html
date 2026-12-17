@@ -343,18 +343,31 @@ textarea{width:100%;min-height:90px;border:1px solid rgba(42,21,18,.28);border-r
 .verview p{margin:0 0 4px}
 .verview .vb{color:var(--pearl)}
 
-/* text edit mode */
+/* edit mode */
 .editctl{margin-right:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .editbtn,.editbar button{border:1px solid var(--gold);background:rgba(34,16,14,.75);color:var(--gold2);border-radius:40px;padding:8px 16px;min-height:44px;cursor:pointer;font-size:14px}
 .editbtn[aria-pressed=true]{background:var(--gold);color:var(--lac);font-weight:600}
-.editbar{font-size:13px;color:var(--mutedD);background:rgba(34,16,14,.85);padding:6px 6px 6px 14px;border-radius:40px;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.editbar{font-size:13px;color:var(--mutedD);background:rgba(34,16,14,.88);padding:6px 6px 6px 14px;border-radius:40px;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
 .editbar[hidden],.editbtn[hidden]{display:none}
 .editbar button{min-height:36px;padding:4px 12px;font-size:13px}
 .editbar button:disabled{opacity:.4;cursor:default}
 #editState{color:var(--gold2)}
-body.editing [data-eid]{outline:1px dashed rgba(201,164,92,.7);outline-offset:3px;cursor:text}
+body:not(.editing) .xhid{display:none!important}
+body.editing [data-eid]{outline:1px dashed rgba(201,164,92,.55);outline-offset:3px}
+body.editing [data-ek=t]{cursor:text}
+body.editing [data-ek=o]{outline-color:rgba(140,180,225,.55);cursor:move;user-select:none}
 body.editing [data-eid].edited{outline:1px solid #3FA090}
-body.editing [data-eid]:focus{outline:2px solid var(--gold2);background:rgba(201,164,92,.10)}
+body.editing [data-eid].esel{outline:2px solid var(--gold2)!important}
+body.editing [data-ek=t]:focus{background:rgba(201,164,92,.10)}
+body.editing .xhid{opacity:.28;outline:1px dashed #D9634C!important}
+.etb{position:fixed;z-index:60;display:flex;gap:2px;align-items:center;background:#1A0C0A;border:1px solid var(--gold);border-radius:10px;padding:4px;box-shadow:0 8px 24px rgba(0,0,0,.4);font:500 13px/1 var(--sans,inherit);color:var(--pearl)}
+.etb[hidden]{display:none}
+.etb button{background:transparent;border:1px solid transparent;color:var(--pearl);border-radius:6px;padding:7px 9px;min-height:34px;cursor:pointer;font:inherit;white-space:nowrap}
+.etb button:hover:not(:disabled){border-color:rgba(201,164,92,.6)}
+.etb button:disabled{opacity:.35;cursor:default}
+.etb .grip{cursor:grab;touch-action:none;color:var(--gold2)}
+.etb .sz{min-width:44px;text-align:center;color:var(--gold2)}
+.etb .sep{width:1px;align-self:stretch;background:rgba(201,164,92,.3);margin:0 2px}
 @media(max-width:640px){.editbar{display:none!important}}
 
 /* results */
@@ -785,10 +798,19 @@ body.editing [data-eid]:focus{outline:2px solid var(--gold2);background:rgba(201
 
 </main>
 
+<div class="etb" id="etb" hidden role="toolbar" aria-label="Chỉnh phần tử">
+  <button type="button" class="grip" data-a="drag" title="Giữ và kéo để di chuyển">✥ Kéo</button>
+  <span class="sep"></span>
+  <button type="button" data-a="smaller" title="Nhỏ hơn">A−</button><span class="sz" id="etbSize">100%</span><button type="button" data-a="bigger" title="Lớn hơn">A+</button>
+  <span class="sep"></span>
+  <button type="button" data-a="parent" title="Chọn khối bao ngoài">Khối ngoài</button>
+  <button type="button" data-a="hide">Xoá</button>
+  <button type="button" data-a="reset">Về gốc</button>
+</div>
 <footer class="foot">
   <div class="editctl">
-    <button class="editbtn" id="editBtn" type="button" aria-pressed="false" hidden>Sửa chữ</button>
-    <span class="editbar" id="editBar" hidden>Bấm vào chữ để sửa, Enter để lưu. <button type="button" id="restoreBtn" disabled>Khôi phục chữ gốc</button> <span id="editState" role="status"></span></span>
+    <button class="editbtn" id="editBtn" type="button" aria-pressed="false" hidden>Chỉnh sửa</button>
+    <span class="editbar" id="editBar" hidden>Bấm vào chữ hoặc hình để chọn. <button type="button" id="undoBtn" disabled>Hoàn tác</button><button type="button" id="resetSlideBtn">Khôi phục cả slide</button> <span id="editState" role="status"></span></span>
   </div>
   <span class="count" id="count">1 / 1</span>
   <button class="nav" id="prev" aria-label="Slide trước">‹</button>
@@ -942,6 +964,8 @@ const ASKS=[
   qs:[{k:'pers.level',q:'Hình thức cá nhân hoá',multi:true,opts:['In tên người nhận','Thư tay của lãnh đạo','Quà theo hồ sơ người nhận','Video lời chúc riêng','Không cần cá nhân hoá']}]}
 ];
 const QS={};ASKS.forEach(a=>a.qs.forEach(q=>QS[q.k]=q));
+const OL=(q,k)=>{const el=document.querySelector(`.chip[data-k="${q.k}"][data-o="${k}"]`);return el?el.textContent.trim():q.opts[k]};
+const QL=q=>{const el=document.getElementById('q-'+q.k.replace('.','-'));return el?el.textContent.trim():q.q};
 const PARTN={1:'Lý thuyết',2:'Thị trường',3:'Xu hướng'};
 ASKS.forEach(a=>{
   const host=document.getElementById(a.after);
@@ -993,7 +1017,7 @@ deck.addEventListener('scroll',()=>requestAnimationFrame(sync),{passive:true});
 prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g)go(+g.dataset.go);
-  const gp=e.target.closest('[data-gopart]');if(gp&&!(document.body.classList.contains('editing')&&gp.closest('.agenda')))go(slides.findIndex(s=>+s.dataset.part===+gp.dataset.gopart));
+  const gp=e.target.closest('[data-gopart]');if(gp)go(slides.findIndex(s=>+s.dataset.part===+gp.dataset.gopart));
 });
 document.addEventListener('keydown',e=>{
   if(e.target.matches('textarea,input')||e.target.isContentEditable)return;
@@ -1067,7 +1091,7 @@ const fmt=t=>t?new Date(t).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digi
 const nameOf=id=>(names[id]&&names[id].name)||(id===me||id==='local'?'Anh chị':'Một thành viên');
 function verText(d){
   return ASKS.map(a=>{
-    const lines=a.qs.map(q=>{const sel=(d.answers?.[q.k]||[]).map(k=>q.opts[k]).filter(Boolean);return sel.length?`${q.q}: ${sel.join(', ')}`:''}).filter(Boolean);
+    const lines=a.qs.map(q=>{const sel=(d.answers?.[q.k]||[]).map(k=>q.opts[k]!=null?OL(q,k):'').filter(Boolean);return sel.length?`${QL(q)}: ${sel.join(', ')}`:''}).filter(Boolean);
     const n=(d.notes?.[a.id]||'').trim();if(n)lines.push('Ý kiến: '+n);
     return lines.length?{t:`${PARTN[a.part]}: ${a.short}`,lines}:null;
   }).filter(Boolean);
@@ -1124,50 +1148,178 @@ document.addEventListener('change',async e=>{
 document.addEventListener('click',async e=>{const b=e.target.closest('.fig .rm');if(!b||!db)return;const f=b.closest('.fig');try{await db.doc('media/'+f.dataset.slot).delete();delete MEDIA[f.dataset.slot];paintMedia()}catch(err){}});
 
 
-/* text editing for editors */
-const TXT={},ORIG=new Map(),EDS=[];
+/* edit mode for editors: text, delete, move, size */
+const TXT={};
+const INL=new Set(['B','STRONG','EM','I','BR','SPAN','SMALL','SUB','SUP']);
+const TSKIP='svg,figcaption,.status,.saveState,.mini,textarea,select,input,.fig button,#resBody,#resLead,.etb';
+const OSEL='figure.fig,.viz,.wheel,.map,.venn,.stairs,.swatches,.tiles,.tile,.mood,.pal,.ib,.vtcrow,.shift,.scale,.steps,.st-item,.ex,.cty,.sw,.maplg,.arc';
+const ITEMS=[],INFO=new Map(),BYID=new Map();
+function sani(html){
+  const t=document.createElement('template');t.innerHTML=html;
+  (function walk(n){[...n.childNodes].forEach(c=>{
+    if(c.nodeType===3)return;
+    if(c.nodeType!==1){c.remove();return}
+    walk(c);
+    if(!INL.has(c.tagName)){if(c.tagName==='DIV'||c.tagName==='P'){c.before(document.createElement('br'))}c.replaceWith(...c.childNodes);return}
+    [...c.attributes].forEach(a=>{if(a.name!=='class'&&a.name!=='style')c.removeAttribute(a.name)});
+  })})(t.content);
+  return t.innerHTML.replace(/^(\s|<br>)+|(\s|<br>)+$/g,'').replace(/&nbsp;/g,' ');
+}
 document.querySelectorAll('.s').forEach((sec,si)=>{
-  if(sec.matches('.ask,#results,#history'))return;
-  const sid=sec.id||('s'+si);let n=0;
-  sec.querySelectorAll('h1,h2,h3,p,li,td,th,span,b,div').forEach(el=>{
-    if(el.children.length||!el.textContent.trim())return;
-    if(el.closest('svg,figcaption,.chips,.status,.saveState,.mini,textarea,select,label'))return;
-    if(el.closest('button')&&!el.closest('.agenda'))return;
-    const id=sid+'__'+(n++);el.dataset.eid=id;ORIG.set(id,el.textContent);EDS.push(el);
+  if(sec.matches('#results,#history'))return;
+  const sid=sec.id||('s'+si);let n=0,m=0;
+  sec.querySelectorAll('h1,h2,h3,h4,p,li,td,th,span,b,div,label,button').forEach(el=>{
+    if(!el.textContent.trim()||el.closest(TSKIP))return;
+    if(el.tagName==='BUTTON'&&!el.matches('.chip'))return;
+    if(el.parentElement.closest('[data-ek=t]'))return;
+    if([...el.querySelectorAll('*')].some(c=>!INL.has(c.tagName)))return;
+    const id=sid+'__'+(n++);el.dataset.eid=id;el.dataset.ek='t';
+    INFO.set(el,{id,sec,k:'t',oh:el.innerHTML,ot:el.textContent,os:sani(el.innerHTML),fs:null});ITEMS.push(el);BYID.set(id,el);
+  });
+  sec.querySelectorAll(OSEL).forEach(el=>{
+    if(el.dataset.eid||el.closest('[data-ek=t]'))return;
+    const id=sid+'__o'+(m++);el.dataset.eid=id;el.dataset.ek='o';
+    INFO.set(el,{id,sec,k:'o',sig:el.tagName+'.'+el.className});ITEMS.push(el);BYID.set(id,el);
   });
 });
-function applyTexts(){EDS.forEach(el=>{const id=el.dataset.eid,o=ORIG.get(id),d=TXT[id],ok=d&&d.o===o;const want=ok?d.t:o;
-  if(document.activeElement!==el&&el.textContent!==want)el.textContent=want;el.classList.toggle('edited',!!ok)})}
-let editing=false,lastEl=null;
-const editBtn=document.getElementById('editBtn'),editBar=document.getElementById('editBar'),restoreBtn=document.getElementById('restoreBtn');
-const setEditState=t=>{document.getElementById('editState').textContent=t};
-function setEditing(on){
-  editing=on;document.body.classList.toggle('editing',on);
-  EDS.forEach(el=>{if(on){el.setAttribute('contenteditable','plaintext-only');if(el.contentEditable!=='plaintext-only')el.setAttribute('contenteditable','true');el.spellcheck=false}else el.removeAttribute('contenteditable')});
-  editBar.hidden=!on;editBtn.textContent=on?'Xong':'Sửa chữ';editBtn.setAttribute('aria-pressed',String(on));if(!on)setEditState('');
+const sigOf=el=>{const f=INFO.get(el);return f.k==='t'?f.oh:f.sig};
+const fits=(el,d)=>{const f=INFO.get(el);return f.k==='t'?(d.o===f.oh||d.o===f.ot):d.o===f.sig};
+let RES=new Map();
+function resolveAll(){
+  RES=new Map();const later=[];
+  Object.entries(TXT).forEach(([id,d])=>{const el=BYID.get(id);if(el&&fits(el,d)&&!RES.has(el))RES.set(el,{docId:id,d});else later.push([id,d])});
+  later.forEach(([id,d])=>{const pre=id.split('__')[0]+'__';const el=ITEMS.find(e=>INFO.get(e).id.startsWith(pre)&&!RES.has(e)&&fits(e,d));if(el)RES.set(el,{docId:id,d})});
 }
-editBtn.onclick=()=>setEditing(!editing);
-document.addEventListener('focusin',e=>{const el=e.target.closest&&e.target.closest('[data-eid]');if(editing&&el){lastEl=el;restoreBtn.disabled=!el.classList.contains('edited')}});
-document.addEventListener('focusout',e=>{const el=e.target.closest&&e.target.closest('[data-eid]');if(editing&&el)saveText(el)});
-document.addEventListener('keydown',e=>{if(editing&&e.target.isContentEditable){if(e.key==='Enter'){e.preventDefault();e.target.blur()}if(e.key==='Escape'){const id=e.target.dataset.eid,d=TXT[id];e.target.textContent=d&&d.o===ORIG.get(id)?d.t:ORIG.get(id);e.target.blur()}}},true);
-document.addEventListener('paste',e=>{if(!e.target.isContentEditable)return;e.preventDefault();const t=(e.clipboardData||window.clipboardData).getData('text/plain').replace(/\s+/g,' ');document.execCommand('insertText',false,t)});
-async function saveText(el){
-  if(!db)return;
-  const id=el.dataset.eid,o=ORIG.get(id);let t=el.textContent.replace(/\s+/g,' ').trim();
-  if(!t){t=o;el.textContent=o}
-  const d=TXT[id],cur=d&&d.o===o?d.t:o;if(t===cur)return;
+const docOf=el=>(RES.get(el)||{}).d||{};
+function htmlOf(el){const d=docOf(el),f=INFO.get(el);return d.h!=null?d.h:d.t!=null?esc(d.t):f.oh}
+let dragEl=null,sel=null,editing=false;
+function applyItem(el){
+  const f=INFO.get(el),d=docOf(el);
+  if(f.k==='t'&&document.activeElement!==el){const h=htmlOf(el);if(el.innerHTML!==h)el.innerHTML=h}
+  if(f.k==='t'){const ns=[el,...el.querySelectorAll('*')];ns.forEach(x=>x.style.fontSize='');
+    if(d.s&&d.s!==1){const z=ns.map(x=>parseFloat(getComputedStyle(x).fontSize));ns.forEach((x,i)=>x.style.fontSize=(z[i]*d.s).toFixed(2)+'px')}}
+  else el.style.scale=d.s&&d.s!==1?String(d.s):'';
+  if(el!==dragEl){const W=f.sec.clientWidth,H=f.sec.clientHeight;el.style.translate=(d.x||d.y)?`${((d.x||0)*W).toFixed(1)}px ${((d.y||0)*H).toFixed(1)}px`:''}
+  el.classList.toggle('xhid',!!d.hide);
+  el.classList.toggle('edited',RES.has(el));
+}
+function applyAll(){ITEMS.forEach(applyItem);placeTb()}
+let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(applyAll,150)});
+const setEditState=t=>{document.getElementById('editState').textContent=t};
+const UNDO=[];const undoBtn=document.getElementById('undoBtn');
+const clean=d=>{const o={};if(d.h!=null)o.h=d.h;else if(d.t!=null)o.h=esc(d.t);if(d.hide)o.hide=true;if(d.s&&Math.abs(d.s-1)>.001)o.s=d.s;if(d.x)o.x=d.x;if(d.y)o.y=d.y;return o};
+async function writeDoc(el,nd,prevDocId){
+  const f=INFO.get(el),id=f.id;
+  if(f.k==='t'&&nd.h!=null&&nd.h===f.os)delete nd.h;
+  const empty=!Object.keys(nd).length;
+  Object.keys(TXT).forEach(k=>{if(k===prevDocId||k===id)delete TXT[k]});
+  if(!empty)TXT[id]={o:sigOf(el),...nd,at:Date.now()};
+  resolveAll();applyItem(el);placeTb();if(f.sec.matches('.ask'))renderResults();
+  if(!db){setEditState('Chưa kết nối máy chủ, thay đổi chưa được lưu');return}
   setEditState('Đang lưu…');
   try{
-    if(t===o){await db.doc('texts/'+id).delete();delete TXT[id]}
-    else{t=t.slice(0,2000);await db.doc('texts/'+id).set({t,o,at:Date.now()});TXT[id]={t,o}}
-    applyTexts();setEditState('Đã lưu');restoreBtn.disabled=!el.classList.contains('edited');
-  }catch(err){setEditState('Chưa lưu được, hãy thử lại')}
+    if(prevDocId&&prevDocId!==id)await db.doc('texts/'+prevDocId).delete();
+    if(empty)await db.doc('texts/'+id).delete();else await db.doc('texts/'+id).set(TXT[id]);
+    setEditState('Đã lưu');
+  }catch(e){setEditState('Chưa lưu được, hãy thử lại')}
 }
-restoreBtn.addEventListener('mousedown',e=>e.preventDefault());
-restoreBtn.onclick=async()=>{
-  if(!lastEl||!db)return;const id=lastEl.dataset.eid;
-  try{await db.doc('texts/'+id).delete();delete TXT[id];lastEl.textContent=ORIG.get(id);applyTexts();setEditState('Đã khôi phục chữ gốc');restoreBtn.disabled=true}
-  catch(err){setEditState('Chưa khôi phục được')}
+function change(el,patch,noUndo){
+  const r=RES.get(el),prev=clean(docOf(el));
+  if(!noUndo){UNDO.push({el,prev});if(UNDO.length>80)UNDO.shift();undoBtn.disabled=false}
+  return writeDoc(el,clean({...prev,...patch}),r&&r.docId);
+}
+undoBtn.onclick=()=>{const u=UNDO.pop();undoBtn.disabled=!UNDO.length;if(!u)return;const r=RES.get(u.el);writeDoc(u.el,{...u.prev},r&&r.docId);setEditState('Đã hoàn tác')};
+/* toolbar */
+const etb=document.getElementById('etb'),etbSize=document.getElementById('etbSize');
+const B=a=>etb.querySelector(`[data-a="${a}"]`);
+function placeTb(){
+  if(!editing||!sel||!sel.isConnected){etb.hidden=true;return}
+  const r=sel.getBoundingClientRect();
+  if(r.right<0||r.left>innerWidth||(!r.width&&!r.height)){etb.hidden=true;return}
+  etb.hidden=false;const k=INFO.get(sel).k,d=docOf(sel);
+  B('smaller').textContent=k==='t'?'A−':'−';B('bigger').textContent=k==='t'?'A+':'+';
+  etbSize.textContent=Math.round((d.s||1)*100)+'%';
+  B('hide').textContent=d.hide?'Hiện lại':'Xoá';
+  B('reset').disabled=!RES.has(sel);
+  B('parent').disabled=!sel.parentElement.closest('[data-eid]');
+  const tw=etb.offsetWidth,th=etb.offsetHeight;
+  let top=r.top-th-10;if(top<70)top=Math.min(r.bottom+10,innerHeight-th-74);
+  etb.style.top=Math.max(70,top)+'px';etb.style.left=Math.max(8,Math.min(innerWidth-tw-8,r.left))+'px';
+}
+function select(el){
+  if(sel)sel.classList.remove('esel');sel=el;
+  if(sel)sel.classList.add('esel');placeTb();
+}
+etb.addEventListener('pointerdown',e=>{if(!e.target.closest('.grip'))e.preventDefault()});
+etb.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||!sel)return;const a=b.dataset.a,d=docOf(sel);
+  if(a==='smaller'||a==='bigger'){let s=(d.s||1)*(a==='bigger'?1.1:1/1.1);s=Math.round(Math.min(4,Math.max(.3,s))*100)/100;change(sel,{s})}
+  else if(a==='hide')change(sel,{hide:!d.hide});
+  else if(a==='reset'){change(sel,{h:null,t:null,hide:false,s:1,x:0,y:0});setEditState('Đã đưa về gốc')}
+  else if(a==='parent'){const p=sel.parentElement.closest('[data-eid]');if(p){sel.blur&&sel.blur();select(p)}}
+});
+/* drag */
+function startDrag(el,e){
+  const f=INFO.get(el),d=docOf(el),W=f.sec.clientWidth,H=f.sec.clientHeight,sx=e.clientX,sy=e.clientY,bx=d.x||0,by=d.y||0;
+  let moved=false,nx=bx,ny=by;
+  const mv=ev=>{const dx=ev.clientX-sx,dy=ev.clientY-sy;if(!moved&&Math.hypot(dx,dy)<4)return;
+    if(!moved){moved=true;dragEl=el;if(document.activeElement===el)el.blur()}
+    nx=bx+dx/W;ny=by+dy/H;el.style.translate=`${(nx*W).toFixed(1)}px ${(ny*H).toFixed(1)}px`;placeTb()};
+  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
+    if(moved){dragEl=null;change(el,{x:Math.round(nx*10000)/10000,y:Math.round(ny*10000)/10000})}};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);
+}
+etb.querySelector('.grip').addEventListener('pointerdown',e=>{if(!sel)return;e.preventDefault();startDrag(sel,e)});
+/* selection, typing */
+document.addEventListener('pointerdown',e=>{
+  if(!editing||e.target.closest('#etb,.foot,.bar'))return;
+  const it=e.target.closest('[data-eid]');
+  if(!it){if(e.target.closest('.deck'))select(null);return}
+  if(it!==sel)select(it);
+  if(INFO.get(it).k==='o'){e.preventDefault();if(document.activeElement&&document.activeElement.isContentEditable)document.activeElement.blur();startDrag(it,e)}
+},true);
+document.addEventListener('click',e=>{
+  if(!editing||e.target.closest('#etb,.foot,.bar,.fig .up,.fig .rm'))return;
+  if(e.target.closest('.deck')&&e.target.closest('button,a,label,[data-go],[data-gopart]')){e.preventDefault();e.stopPropagation()}
+},true);
+function setEditing(on){
+  editing=on;document.body.classList.toggle('editing',on);
+  ITEMS.forEach(el=>{if(INFO.get(el).k!=='t')return;if(on){el.setAttribute('contenteditable','true');el.spellcheck=false}else el.removeAttribute('contenteditable')});
+  editBar.hidden=!on;editBtn.textContent=on?'Xong':'Chỉnh sửa';editBtn.setAttribute('aria-pressed',String(on));
+  if(!on){select(null);setEditState('')}
+}
+const editBtn=document.getElementById('editBtn'),editBar=document.getElementById('editBar');
+editBtn.onclick=()=>setEditing(!editing);
+document.addEventListener('focusout',e=>{
+  const el=e.target;if(!editing||!el.dataset||el.dataset.ek!=='t')return;
+  const h=sani(el.innerHTML),cur=sani(htmlOf(el));
+  if(!el.textContent.trim()){el.innerHTML=htmlOf(el);change(el,{hide:true});setEditState('Đã xoá chữ. Bấm "Hiện lại" hoặc Hoàn tác để lấy lại');return}
+  if(h!==cur)change(el,{h});else if(el.innerHTML!==htmlOf(el))el.innerHTML=htmlOf(el);
+  applyItem(el);
+});
+document.addEventListener('keydown',e=>{
+  if(!editing)return;
+  const t=e.target;
+  if(t.isContentEditable&&t.dataset.ek==='t'){
+    if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();t.blur();return}
+    if(e.key==='Enter'&&e.shiftKey){e.preventDefault();document.execCommand('insertLineBreak');return}
+    if(e.key==='Escape'){t.innerHTML=htmlOf(t);t.blur();return}
+    if(e.key===' '&&t.tagName==='BUTTON'){e.preventDefault();document.execCommand('insertText',false,' ');return}
+    return;
+  }
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!t.matches('textarea,input')){e.preventDefault();undoBtn.click();return}
+  if(sel&&(e.key==='Delete'||e.key==='Backspace')&&!t.matches('textarea,input')){e.preventDefault();change(sel,{hide:!docOf(sel).hide})}
+},true);
+document.addEventListener('paste',e=>{if(!editing||!e.target.isContentEditable)return;e.preventDefault();const t=(e.clipboardData||window.clipboardData).getData('text/plain').replace(/\s+/g,' ');document.execCommand('insertText',false,t)});
+document.getElementById('deck').addEventListener('scroll',()=>{if(editing)placeTb()},{passive:true});
+const resetSlideBtn=document.getElementById('resetSlideBtn');let rsArm=0;
+resetSlideBtn.onclick=async()=>{
+  const sec=slides[cur];const els=ITEMS.filter(el=>INFO.get(el).sec===sec&&RES.has(el));
+  if(!els.length){setEditState('Slide này chưa có thay đổi');return}
+  if(Date.now()-rsArm>4000){rsArm=Date.now();resetSlideBtn.textContent='Bấm lần nữa để xác nhận';setTimeout(()=>{resetSlideBtn.textContent='Khôi phục cả slide'},4000);return}
+  rsArm=0;resetSlideBtn.textContent='Khôi phục cả slide';
+  for(const el of els){await change(el,{h:null,t:null,hide:false,s:1,x:0,y:0})}
+  setEditState('Đã khôi phục slide về bản gốc');
 };
 
 /* results */
@@ -1182,7 +1334,7 @@ async function renderResults(){
   document.getElementById('resBody').innerHTML=ASKS.map(a=>{
     const qs=a.qs.map(q=>{
       const c=cnt(ids,all,q),mx=Math.max(1,...c);
-      return `<div class="rq"><div class="t">${esc(q.q)}</div>${q.opts.map((o,k)=>`<div class="row"><span class="lbl${c[k]?'':' zero'}"><i style="width:${c[k]/mx*100}%"></i>${esc(o)}</span><b>${c[k]}</b></div>`).join('')}</div>`;
+      return `<div class="rq"><div class="t">${esc(QL(q))}</div>${q.opts.map((o,k)=>`<div class="row"><span class="lbl${c[k]?'':' zero'}"><i style="width:${c[k]/mx*100}%"></i>${esc(OL(q,k))}</span><b>${c[k]}</b></div>`).join('')}</div>`;
     }).join('');
     const notes=ids.filter(id=>(all[id].notes?.[a.id]||'').trim()).map(id=>`<p><b>${esc((names[id]&&names[id].name)||(id===me?'Anh chị':'Một thành viên'))}:</b> ${esc(all[id].notes[a.id])}</p>`).join('');
     return `<div><p class="rp">${PARTN[a.part]}</p><h3>${esc(a.short)}</h3>${qs}${notes?`<div class="notes">${notes}</div>`:''}</div>`;
@@ -1194,7 +1346,7 @@ document.getElementById('copyBtn').onclick=async()=>{
   const ids=has?Object.keys(all):['_'];
   const src=has?all:{_:mine};
   let out='TỔNG HỢP KHẢO SÁT BỘ QUÀ VTC\n';
-  ASKS.forEach(a=>{out+=`\n${PARTN[a.part]}: ${a.short}\n`;a.qs.forEach(q=>{const c=cnt(ids,src,q);const parts=q.opts.map((o,k)=>[o,c[k]]).filter(x=>x[1]).map(x=>`${x[0]} (${x[1]})`);out+=`- ${q.q}: ${parts.join(', ')||'chưa có'}\n`});ids.forEach(id=>{const v=(src[id].notes?.[a.id]||'').trim();if(v)out+=`  Ý kiến: ${v}\n`})});
+  ASKS.forEach(a=>{out+=`\n${PARTN[a.part]}: ${a.short}\n`;a.qs.forEach(q=>{const c=cnt(ids,src,q);const parts=q.opts.map((o,k)=>[OL(q,k),c[k]]).filter(x=>x[1]).map(x=>`${x[0]} (${x[1]})`);out+=`- ${QL(q)}: ${parts.join(', ')||'chưa có'}\n`});ids.forEach(id=>{const v=(src[id].notes?.[a.id]||'').trim();if(v)out+=`  Ý kiến: ${v}\n`})});
   const cs=document.getElementById('copyState');cs.hidden=false;
   try{await navigator.clipboard.writeText(out);cs.textContent='Đã sao chép'}catch(e){cs.textContent='Trình duyệt chặn sao chép'}
 };
@@ -1217,7 +1369,7 @@ document.getElementById('copyBtn').onclick=async()=>{
     saveState.textContent=snap.exists?'Đã tải ý kiến trước đó của anh chị':'Sẵn sàng ghi nhận ý kiến';
     let ce=false;try{ce=await u.canEdit()}catch(e){}
     if(ce){try{assets=await claude.use('assets')}catch(e){}editBtn.hidden=false}
-    db.collection('texts').onSnapshot(s=>{Object.keys(TXT).forEach(k=>delete TXT[k]);s.docs.forEach(x=>{TXT[x.id]=x.data()});applyTexts()},()=>{});
+    db.collection('texts').onSnapshot(s=>{Object.keys(TXT).forEach(k=>delete TXT[k]);s.docs.forEach(x=>{TXT[x.id]=x.data()});resolveAll();applyAll();renderResults()},()=>{});
     paintMedia();
     db.collection('media').onSnapshot(s=>{const n={};s.docs.forEach(x=>{n[x.id]=x.data()});MEDIA=n;paintMedia()},()=>{});
     db.collection('responses').onSnapshot(s=>{
