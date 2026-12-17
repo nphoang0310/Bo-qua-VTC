@@ -24,7 +24,7 @@ function go(i,push=true){
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
 addEventListener('keydown',e=>{
   if(e.target.matches('textarea,input,select'))return;
-  if(['ArrowRight','PageDown'].includes(e.key)||(e.key===' '&&!e.target.closest('.opt,button'))){e.preventDefault();go(cur+1)}
+  if(['ArrowRight','PageDown'].includes(e.key)||(e.key===' '&&!e.target.closest('.opt,button,.gbx'))){e.preventDefault();go(cur+1)}
   else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
   else if(e.key==='Home')go(0);else if(e.key==='End')go(frames.length-1);
 });
@@ -187,6 +187,25 @@ document.addEventListener('click',async e=>{
     selPerson=me||'local';if(!all[selPerson])all[selPerson]=mine;selVer=String(mine.versions.length-1);renderHistory();
   }
 });
+
+/* ---------- cover gift box ---------- */
+(()=>{
+  const g=document.querySelector('.gbx');if(!g)return;
+  const sec=g.closest('section');const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  g.setAttribute('role','button');g.tabIndex=0;g.setAttribute('aria-label','Mở hộp quà');g.setAttribute('aria-pressed','false');
+  const hint=document.createElement('p');hint.className='gbx-hint';hint.textContent='Bấm để mở hộp quà';g.appendChild(hint);
+  const toggle=()=>{const o=!g.classList.contains('open');g.classList.toggle('open',o);g.setAttribute('aria-pressed',String(o));
+    g.setAttribute('aria-label',o?'Đóng hộp quà':'Mở hộp quà');hint.textContent=o?'Bấm để đóng hộp':'Bấm để mở hộp quà';
+    if(o&&!RM)for(let i=0;i<18;i++){const b=document.createElement('span');b.className='burst';const a=Math.PI*(1.05+i/17*.9),r=220+Math.random()*200;
+      b.style.setProperty('--bx',Math.cos(a)*r+'px');b.style.setProperty('--by',Math.sin(a)*r+'px');b.style.animationDelay=(.25+Math.random()*.35)+'s';
+      g.appendChild(b);setTimeout(()=>b.remove(),2200)}};
+  g.addEventListener('click',toggle);
+  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();toggle()}});
+  if(RM)return;
+  sec.addEventListener('pointermove',e=>{const r=sec.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    g.style.setProperty('--ry',(-38+x*30)+'deg');g.style.setProperty('--rx',(-20-y*14)+'deg')});
+  sec.addEventListener('pointerleave',()=>{g.style.removeProperty('--ry');g.style.removeProperty('--rx')});
+})();
 
 /* ---------- start ---------- */
 const start=frames.findIndex(f=>'#'+f.querySelector('section').id===location.hash);

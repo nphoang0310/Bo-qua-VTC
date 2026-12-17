@@ -26,12 +26,12 @@ x-shape[kind="arrow-right"]{clip-path:polygon(0 30%,65% 30%,65% 0,100% 50%,65% 1
 .q[data-k] .opt[aria-pressed="true"]{background:#A8322A;border-color:#A8322A;color:#FFF6EC}
 section.dark .q[data-k] .opt[aria-pressed="true"],section.deep .q[data-k] .opt[aria-pressed="true"]{background:#C9A45C;border-color:#C9A45C;color:#22100E}
 /* toolbar */
-.bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:8px 12px;font:500 13px/1.3 'Be Vietnam Pro',Arial,sans-serif;color:#ECE8E2;justify-content:flex-end;z-index:5;pointer-events:none}
-.bar>*{pointer-events:auto}
-.bar button{font:inherit;color:#ECE8E2;background:rgba(52,24,21,.92);border:1px solid rgba(201,164,92,.5);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:36px}
-.bar button:hover:not(:disabled){border-color:#C9A45C}
-.bar button:disabled{opacity:.35;cursor:default}
-.bar button:focus-visible{outline:2px solid #C9A45C;outline-offset:2px}
+.navbar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:8px 12px;font:500 13px/1.3 'Be Vietnam Pro',Arial,sans-serif;color:#ECE8E2;justify-content:flex-end;z-index:5;pointer-events:none}
+.navbar>*{pointer-events:auto}
+.navbar button{font:inherit;color:#ECE8E2;background:rgba(52,24,21,.92);border:1px solid rgba(201,164,92,.5);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:36px}
+.navbar button:hover:not(:disabled){border-color:#C9A45C}
+.navbar button:disabled{opacity:.35;cursor:default}
+.navbar button:focus-visible{outline:2px solid #C9A45C;outline-offset:2px}
 #count{min-width:56px;text-align:center;font-variant-numeric:tabular-nums}
 #saveState{position:fixed;top:8px;right:12px;color:#CDBBAF;font-size:12px;background:rgba(18,8,7,.6);padding:4px 8px;border-radius:6px;opacity:.85}#saveState:empty{display:none}
 #count{background:rgba(18,8,7,.6);border-radius:6px;padding:4px 6px}
@@ -99,8 +99,15 @@ section.dark .mini-l{color:#CDBBAF}
 .verview:empty{display:none}
 .verview h4{font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;color:#E3C98E;margin:16px 0 6px}
 .verview p{margin:4px 0}.verview .vb{font-size:21px}
-@media (max-width:640px){.bar{font-size:12px;gap:6px}.bar button{padding:6px 10px}#saveState{display:none}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:640px){.navbar{font-size:12px;gap:6px}.navbar button{padding:6px 10px}#saveState{display:none}}
+.gbx{cursor:pointer;outline:none}
+.gbx:focus-visible .gbx-floor{box-shadow:0 0 0 3px #C9A45C}
+.gbx-hint{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);font:500 22px 'Be Vietnam Pro',Arial,sans-serif;letter-spacing:.08em;color:#E3C98E;opacity:.8;white-space:nowrap;animation:gbxPulse 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes gbxPulse{0%,100%{opacity:.45}50%{opacity:.95}}
+.gbx:hover:not(.open){--lift:110px;--lrz:-8deg}
+.gbx .burst{position:absolute;left:50%;top:38%;width:14px;height:14px;margin:-7px;background:#F3D9A6;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);pointer-events:none;animation:gbxBurst 1.4s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes gbxBurst{0%{transform:translate(0,0) scale(.3);opacity:0}15%{opacity:1}100%{transform:translate(var(--bx),var(--by)) scale(1.2) rotate(180deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -108,7 +115,7 @@ section.dark .mini-l{color:#CDBBAF}
 <main id="stage">
 <!--SLIDES-->
 </main>
-<nav class="bar" aria-label="Điều hướng slide">
+<nav class="navbar" aria-label="Điều hướng slide">
 <button id="prev" type="button" aria-label="Slide trước">‹ Trước</button>
 <span id="count" aria-live="polite"></span>
 <button id="next" type="button" aria-label="Slide sau">Sau ›</button>
